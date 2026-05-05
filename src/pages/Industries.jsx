@@ -1,26 +1,29 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import PageTransition from '../components/PageTransition';
 
 const industries = [
-  { name: 'Information Technology', slug: 'information-technology', desc: 'Internal tools, support portals, integrations, monitoring, knowledge workflows, and client-facing SaaS products.' },
-  { name: 'Logistics & Supply Chain', slug: 'logistics-supply-chain', desc: 'Dispatch workflows, shipment visibility, fleet integrations, inventory dashboards, and exception handling.' },
-  { name: 'Maintenance', slug: 'maintenance', desc: 'Work orders, technician tracking, inspection forms, asset records, service history, and SLA reporting.' },
-  { name: 'Package & Freight Delivery', slug: 'package-freight-delivery', desc: 'Route planning, delivery tracking, proof of delivery, driver management, and dispatch automation.' },
-  { name: 'Fast-Moving Consumer Goods (FMCG)', slug: 'fmcg', desc: 'Visit planning, store audits, photo evidence, competitor tracking, compliance scoring, and sales reports.' },
-  { name: 'Pharmaceuticals Companies', slug: 'pharmaceuticals', desc: 'Secure admin workflows, scheduling tools, compliance tracking, audit trails, and reporting systems.' },
+  { name: 'Information Technology', slug: 'information-technology', img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=80' },
+  { name: 'Logistics & Supply Chain', slug: 'logistics-supply-chain', img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700&q=80' },
+  { name: 'Maintenance', slug: 'maintenance', img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80' },
+  { name: 'Package & Freight Delivery', slug: 'package-freight-delivery', img: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=700&q=80' },
+  { name: 'Fast-Moving Consumer Goods (FMCG)', slug: 'fmcg', img: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?w=700&q=80' },
+  { name: 'Pharmaceuticals Companies', slug: 'pharmaceuticals', img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80' },
 ];
 
 export default function Industries() {
   return (
-    <div>
+    <PageTransition>
       <style>{`
-        .industry-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 2.5rem; transition: var(--transition); display: block; color: inherit; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
-        .industry-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
-        .industry-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border); }
-        .industry-card:hover::before { transform: scaleX(1); }
-        .industry-card h2 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-main); }
-        .industry-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
-        .industry-card .explore-link { display: inline-block; margin-top: 1.5rem; color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+        .industry-card { height: 280px; border-radius: 12px; transition: var(--transition); display: flex; align-items: flex-end; color: white; box-shadow: var(--shadow-md); position: relative; overflow: hidden; text-decoration: none; background-color: #000; }
+        .industry-card-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.5s ease; z-index: 0; }
+        .industry-card-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); z-index: 1; }
+        .industry-card-content { position: relative; z-index: 2; padding: 2rem; width: 100%; }
+        
+        .industry-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .industry-card:hover .industry-card-bg { transform: scale(1.05); }
+        .industry-card h2 { font-size: 1.5rem; margin-bottom: 0.5rem; color: #fff; }
+        .industry-card .explore-link { display: inline-block; color: var(--accent-light); font-weight: 600; font-size: 0.95rem; }
         .industries-grid-full { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; }
         .section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: block; }
       `}</style>
@@ -38,9 +41,12 @@ export default function Industries() {
           <div className="industries-grid-full">
             {industries.map((ind, i) => (
               <Link to={`/industries/${ind.slug}`} key={i} className="industry-card">
-                <h2>{ind.name}</h2>
-                <p>{ind.desc}</p>
-                <span className="explore-link">Learn more →</span>
+                <div className="industry-card-bg" style={{ backgroundImage: `url(${ind.img})` }}></div>
+                <div className="industry-card-overlay"></div>
+                <div className="industry-card-content">
+                  <h2>{ind.name}</h2>
+                  <span className="explore-link">Learn more →</span>
+                </div>
               </Link>
             ))}
           </div>
@@ -54,6 +60,6 @@ export default function Industries() {
           <Link to="/contact" className="btn-primary">Talk to Nexora</Link>
         </div>
       </section>
-    </div>
+    </PageTransition>
   );
 }

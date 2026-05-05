@@ -1,5 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
+import PageTransition from '../components/PageTransition';
 
 const industryData = {
   'information-technology': {
@@ -88,17 +89,19 @@ export default function IndustryDetail() {
 
   if (!data) {
     return (
-      <div className="page-header">
-        <div className="container">
-          <h1 className="page-title">Industry Not Found</h1>
-          <Link to="/industries" className="btn-outline" style={{ marginTop: '2rem' }}>View All Industries</Link>
+      <PageTransition>
+        <div className="page-header">
+          <div className="container">
+            <h1 className="page-title">Industry Not Found</h1>
+            <Link to="/industries" className="btn-outline" style={{ marginTop: '2rem' }}>View All Industries</Link>
+          </div>
         </div>
-      </div>
+      </PageTransition>
     );
   }
 
   return (
-    <div>
+    <PageTransition>
       <style>{`
         .points-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
         .point-card { background: var(--bg-surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 2.5rem; transition: var(--transition); box-shadow: var(--shadow-sm); }
@@ -144,6 +147,6 @@ export default function IndustryDetail() {
           </div>
         </div>
       </section>
-    </div>
+    </PageTransition>
   );
 }

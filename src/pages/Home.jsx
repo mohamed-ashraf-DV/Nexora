@@ -1,16 +1,18 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import PageTransition from '../components/PageTransition';
+import AnimatedCounter from '../components/AnimatedCounter';
 
 const products = [
-  { title: 'Field Staff Management', slug: 'field-staff-management', desc: 'Plan visits, assign tasks, track attendance, collect geo-tagged evidence, and report daily activity.' },
-  { title: 'Fleet Management', slug: 'fleet-management', desc: 'Track vehicles, routes, geofences, driver behavior, fuel, maintenance, and fleet cost performance.' },
-  { title: 'MDVR & Command Control', slug: 'mdvr-command-control', desc: 'Centralize video, incidents, alerts, maps, emergency events, and supervisory dashboards.' },
-  { title: 'Facility Management', slug: 'facility-management', desc: 'Manage assets, maintenance schedules, work orders, inspections, vendor tasks, and compliance records.' },
-  { title: 'Perfect Store', slug: 'perfect-store', desc: 'Support perfect-store audits, merchandising checks, photo evidence, and visit scoring.' },
-  { title: 'Accident Prevention', slug: 'accident-prevention', desc: 'Real-time monitoring, risk detection, alerts, incident reporting, and safety analytics.' },
-  { title: 'Corps Monitoring', slug: 'corps-monitoring', desc: 'Workforce monitoring, compliance tracking, performance metrics, and team oversight dashboards.' },
-  { title: 'Smart Irrigation', slug: 'smart-irrigation', desc: 'Sensor-driven irrigation scheduling, water usage analytics, zone control, and field monitoring.' },
-  { title: 'Waste Management', slug: 'waste-management', desc: 'Route optimization, collection tracking, compliance reporting, and operational dashboards.' },
+  { title: 'Field Staff Management', slug: 'field-staff-management', desc: 'Plan visits, assign tasks, track attendance, collect geo-tagged evidence, and report daily activity.', initial: 'FS' },
+  { title: 'Fleet Management', slug: 'fleet-management', desc: 'Track vehicles, routes, geofences, driver behavior, fuel, maintenance, and fleet cost performance.', initial: 'FL' },
+  { title: 'MDVR & Command Control', slug: 'mdvr-command-control', desc: 'Centralize video, incidents, alerts, maps, emergency events, and supervisory dashboards.', initial: 'MD' },
+  { title: 'Facility Management', slug: 'facility-management', desc: 'Manage assets, maintenance schedules, work orders, inspections, vendor tasks, and compliance records.', initial: 'FM' },
+  { title: 'Perfect Store', slug: 'perfect-store', desc: 'Support perfect-store audits, merchandising checks, photo evidence, and visit scoring.', initial: 'PS' },
+  { title: 'Accident Prevention', slug: 'accident-prevention', desc: 'Real-time monitoring, risk detection, alerts, incident reporting, and safety analytics.', initial: 'AP' },
+  { title: 'Corps Monitoring', slug: 'corps-monitoring', desc: 'Workforce monitoring, compliance tracking, performance metrics, and team oversight dashboards.', initial: 'CM' },
+  { title: 'Smart Irrigation', slug: 'smart-irrigation', desc: 'Sensor-driven irrigation scheduling, water usage analytics, zone control, and field monitoring.', initial: 'SI' },
+  { title: 'Waste Management', slug: 'waste-management', desc: 'Route optimization, collection tracking, compliance reporting, and operational dashboards.', initial: 'WM' },
 ];
 
 const industries = [
@@ -36,7 +38,7 @@ function useScrollReveal() {
 export default function Home() {
   useScrollReveal();
   return (
-    <div>
+    <PageTransition>
       <style>{`
         .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
         .revealed { opacity: 1; transform: none; }
@@ -46,7 +48,7 @@ export default function Home() {
         .reveal-delay-4 { transition-delay: 0.4s; }
         
         .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; position: relative; overflow: hidden; background: var(--bg-main); }
-        .hero-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
+        .hero-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center; }
         .hero-content { position: relative; z-index: 1; padding: 4rem 0; }
         .hero-tag { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.5rem 1rem; border-radius: 999px; margin-bottom: 2rem; font-family: var(--font-body); }
         .hero-title { font-size: 4.5rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.1; }
@@ -54,10 +56,16 @@ export default function Home() {
         .hero-subtitle { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 600px; }
         .hero-actions { display: flex; gap: 1rem; }
         
-        .hero-visual { position: relative; height: 500px; display: flex; align-items: center; justify-content: center; }
-        .geometric-shape { width: 300px; height: 300px; background: var(--accent); border-radius: 40px; transform: rotate(15deg); position: absolute; z-index: 1; box-shadow: var(--shadow-lg); opacity: 0.9; }
-        .geometric-shape-2 { width: 250px; height: 250px; border: 4px solid var(--border); border-radius: 50%; position: absolute; transform: translate(60px, -60px); z-index: 0; }
-        .geometric-shape-3 { width: 150px; height: 150px; background: var(--cta); border-radius: 20px; transform: translate(-100px, 80px) rotate(-10deg); position: absolute; z-index: 2; box-shadow: var(--shadow-md); opacity: 0.9; }
+        .hero-visual { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .hero-visual img { border-radius: 12px; width: 100%; height: 240px; object-fit: cover; box-shadow: var(--shadow-md); }
+        .hero-visual img:nth-child(2) { margin-top: 24px; }
+        .hero-visual img:nth-child(4) { margin-top: 24px; }
+
+        .stats-section { padding: 4rem 0; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+        .stat-item { padding: 1rem; }
+        .stat-value { font-size: 3.5rem; font-weight: 800; font-family: var(--font-display); color: var(--accent); line-height: 1; margin-bottom: 0.5rem; }
+        .stat-label { font-size: 1rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 
         .section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: block; }
         .section-heading { font-size: 3rem; margin-bottom: 1rem; color: var(--text-main); }
@@ -67,15 +75,16 @@ export default function Home() {
         .bg-gray { background-color: var(--bg-alt); }
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
         
-        .what-nexora-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 3rem 2.5rem; transition: var(--transition); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+        .what-nexora-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem 2.5rem 3rem; transition: var(--transition); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
         .what-nexora-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--border); }
-        .card-number { font-family: var(--font-display); font-size: 4rem; font-weight: 800; color: var(--accent-light); margin-bottom: 1.5rem; line-height: 1; }
+        .card-number { font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: var(--accent-light); margin-bottom: 1rem; line-height: 1; }
         .what-nexora-card h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-main); }
         .what-nexora-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
         
         .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
-        .product-card { background: var(--bg-surface); border: 1px solid var(--border); border-left: 4px solid transparent; border-radius: 8px; padding: 2.5rem; transition: var(--transition); display: block; color: inherit; box-shadow: var(--shadow-sm); }
-        .product-card:hover { border-left-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow-md); border-top-color: var(--border); border-right-color: var(--border); border-bottom-color: var(--border); }
+        .product-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; transition: var(--transition); display: block; color: inherit; box-shadow: var(--shadow-sm); position: relative; }
+        .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+        .product-icon { width: 40px; height: 40px; border-radius: 8px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 1.5rem; font-family: var(--font-display); }
         .product-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
         .product-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
         .product-card .card-arrow { display: inline-block; margin-top: 1.5rem; color: var(--accent); font-weight: 600; font-size: 0.9rem; font-family: var(--font-body); }
@@ -90,7 +99,10 @@ export default function Home() {
         .industry-chip { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; font-size: 1rem; font-weight: 600; color: var(--text-main); transition: var(--transition); display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; box-shadow: var(--shadow-sm); }
         .industry-chip:hover { color: var(--accent); border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
         
-        .dark-section { background: var(--accent); color: #ffffff; padding: 8rem 0; }
+        .dark-section { 
+          background: linear-gradient(135deg, rgba(67,56,202,0.95), rgba(124,58,237,0.9)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80') center/cover;
+          color: #ffffff; padding: 8rem 0; 
+        }
         .dark-section .section-label { color: var(--accent-light); }
         .dark-section .section-heading { color: #ffffff; }
         .dark-section p { color: var(--accent-light); }
@@ -98,9 +110,12 @@ export default function Home() {
         .story-box p { font-size: 1.15rem; line-height: 1.8; margin-bottom: 1.5rem; }
         
         .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
-        .timeline-step { background: var(--bg-surface); padding: 3rem 2.5rem; border-right: 1px solid var(--border); }
+        .timeline-step { background: var(--bg-surface); padding: 3rem 2.5rem; border-right: 1px solid var(--border); position: relative; transition: var(--transition); }
         .timeline-step:nth-child(even) { background: var(--bg-alt); }
+        .timeline-step:hover { background: var(--accent); color: white; transform: scale(1.02); z-index: 10; border-radius: 12px; box-shadow: var(--shadow-lg); border: none; }
+        .timeline-step:hover .step-num, .timeline-step:hover h3, .timeline-step:hover p, .timeline-step:hover .step-icon { color: white; }
         .timeline-step:last-child { border-right: none; }
+        .step-icon { font-size: 2rem; margin-bottom: 1rem; color: var(--accent); }
         .timeline-step .step-num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 1rem; }
         .timeline-step h3 { font-size: 1.25rem; margin-bottom: 1rem; }
         .timeline-step p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
@@ -117,17 +132,19 @@ export default function Home() {
         
         @media (max-width: 992px) {
           .hero-layout { grid-template-columns: 1fr; gap: 2rem; }
-          .hero-visual { height: 300px; display: none; }
+          .hero-visual { display: none; }
           .split-header { flex-direction: column; gap: 1.5rem; }
           .cta-banner { flex-direction: column; text-align: center; padding: 4rem 2rem; }
           .timeline { grid-template-columns: 1fr; }
           .timeline-step { border-right: none; border-bottom: 1px solid var(--border); }
+          .stats-grid { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 768px) {
           .hero-title { font-size: 3rem; }
           .section-heading { font-size: 2.25rem; }
           .cta-actions { flex-direction: column; width: 100%; }
           .cta-actions a { width: 100%; }
+          .stats-grid { grid-template-columns: 1fr; }
         }
       `}</style>
 
@@ -157,9 +174,34 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-visual reveal reveal-delay-2">
-              <div className="geometric-shape-2"></div>
-              <div className="geometric-shape"></div>
-              <div className="geometric-shape-3"></div>
+              <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=80" alt="Field worker" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=400&q=80" alt="Fleet" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&q=80" alt="Command Center" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Dashboard" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="stats-section">
+        <div className="container">
+          <div className="stats-grid">
+            <div className="stat-item">
+              <div className="stat-value"><AnimatedCounter target={99} suffix=".2%" /></div>
+              <div className="stat-label">Workflow Uptime</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-value"><AnimatedCounter target={2} suffix=".4M+" /></div>
+              <div className="stat-label">Data syncs processed</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-value"><AnimatedCounter target={9} /></div>
+              <div className="stat-label">Product modules</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-value"><AnimatedCounter target={6} /></div>
+              <div className="stat-label">Industries served</div>
             </div>
           </div>
         </div>
@@ -177,11 +219,12 @@ export default function Home() {
           </div>
           <div className="grid-3">
             {[
-              { num: '01', title: 'Operational Platforms', desc: 'Custom portals for field teams, managers, customers, suppliers, service agents, and executives.' },
-              { num: '02', title: 'AI Automation', desc: 'Document extraction, ticket routing, recommendations, workflow triggers, and internal copilots.' },
-              { num: '03', title: 'Business Intelligence', desc: 'Live dashboards, audit-ready reports, KPI tracking, and data pipelines connected to real systems.' },
+              { num: '01', title: 'Operational Platforms', desc: 'Custom portals for field teams, managers, customers, suppliers, service agents, and executives.', img: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80' },
+              { num: '02', title: 'AI Automation', desc: 'Document extraction, ticket routing, recommendations, workflow triggers, and internal copilots.', img: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80' },
+              { num: '03', title: 'Business Intelligence', desc: 'Live dashboards, audit-ready reports, KPI tracking, and data pipelines connected to real systems.', img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80' },
             ].map((c, i) => (
               <div key={i} className={`what-nexora-card reveal reveal-delay-${i + 1}`}>
+                <div className="card-img"><img src={c.img} alt={c.title} className="img-cover" loading="lazy" /></div>
                 <div className="card-number">{c.num}</div>
                 <h3>{c.title}</h3>
                 <p>{c.desc}</p>
@@ -204,52 +247,11 @@ export default function Home() {
           <div className="product-grid">
             {products.map((p, i) => (
               <Link to={`/products/${p.slug}`} key={i} className={`product-card reveal reveal-delay-${(i % 4) + 1}`}>
+                <div className="product-icon">{p.initial}</div>
                 <h3>{p.title}</h3>
                 <p>{p.desc}</p>
                 <span className="card-arrow">Explore module →</span>
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits */}
-      <section className="section bg-gray">
-        <div className="container">
-          <div style={{ marginBottom: '4rem' }} className="reveal">
-            <span className="section-label">Business Benefits</span>
-            <h2 className="section-heading" style={{ maxWidth: '800px' }}>Better productivity, communication, and decision making.</h2>
-          </div>
-          <div className="benefits-list">
-            {[
-              { n: '01', title: 'Increase Productivity', desc: 'Give managers and employees one place to receive tasks, update status, and capture evidence.' },
-              { n: '02', title: 'Improve Communication', desc: 'Unify operational communication through structured tickets, notifications, and support workflows.' },
-              { n: '03', title: 'Lower Operating Costs', desc: 'Replace paper and disconnected systems with automated workflows and reusable data.' },
-              { n: '04', title: 'Distribute Tasks Easily', desc: 'Plan recurring work, publish tasks to teams, monitor progress, and keep managers informed.' },
-              { n: '05', title: 'Get Detailed Reports', desc: 'Turn field, fleet, facility, support, and sales activity into dashboards leaders can act on.' },
-            ].map((b, i) => (
-              <div key={i} className={`benefit-item reveal reveal-delay-${(i % 3) + 1}`}>
-                <div className="benefit-num">{b.n}</div>
-                <div><h4>{b.title}</h4><p>{b.desc}</p></div>
-              </div>
-            ))}
-          </div>
-          <div style={{ marginTop: '3rem' }} className="reveal">
-            <Link to="/benefits" className="btn-outline">View All Benefits</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Industries */}
-      <section className="section">
-        <div className="container">
-          <div style={{ marginBottom: '3rem', textAlign: 'center' }} className="reveal">
-            <span className="section-label">Industries</span>
-            <h2 className="section-heading">Technical systems for organizations with daily pressure.</h2>
-          </div>
-          <div className="industries-grid">
-            {industries.map((ind, i) => (
-              <Link to={`/industries/${ind.slug}`} key={i} className={`industry-chip reveal reveal-delay-${(i % 3) + 1}`}>{ind.name}</Link>
             ))}
           </div>
         </div>
@@ -279,12 +281,13 @@ export default function Home() {
           </div>
           <div className="timeline">
             {[
-              { n: '01', title: 'Discover', desc: 'Map business goals, users, workflows, data sources, compliance needs, and success metrics.' },
-              { n: '02', title: 'Design', desc: 'Create the information architecture, screens, data model, API contracts, and implementation roadmap.' },
-              { n: '03', title: 'Build', desc: 'Develop secure frontends, backends, databases, integrations, automations, dashboards, and admin tools.' },
-              { n: '04', title: 'Support', desc: 'Monitor, improve, document, and extend the system as new requirements appear.' },
+              { n: '01', icon: '🔍', title: 'Discover', desc: 'Map business goals, users, workflows, data sources, compliance needs, and success metrics.' },
+              { n: '02', icon: '📐', title: 'Design', desc: 'Create the information architecture, screens, data model, API contracts, and implementation roadmap.' },
+              { n: '03', icon: '⚙️', title: 'Build', desc: 'Develop secure frontends, backends, databases, integrations, automations, dashboards, and admin tools.' },
+              { n: '04', icon: '🛡️', title: 'Support', desc: 'Monitor, improve, document, and extend the system as new requirements appear.' },
             ].map((s, i) => (
               <div key={i} className={`timeline-step reveal reveal-delay-${i + 1}`}>
+                <div className="step-icon">{s.icon}</div>
                 <div className="step-num">{s.n}</div>
                 <h3>{s.title}</h3>
                 <p>{s.desc}</p>
@@ -309,6 +312,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </div>
+    </PageTransition>
   );
 }

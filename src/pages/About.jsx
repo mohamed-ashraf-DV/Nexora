@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import PageTransition from '../components/PageTransition';
 
 const principles = [
   { title: 'Business First', desc: 'Every feature must support a real operational, financial, or customer outcome.' },
@@ -10,7 +11,7 @@ const principles = [
 
 export default function About() {
   return (
-    <div>
+    <PageTransition>
       <style>{`
         .detail-table { display: grid; grid-template-columns: 1fr 1fr; background: var(--border); border-radius: 12px; overflow: hidden; margin-top: 2rem; border: 1px solid var(--border); gap: 1px; }
         .detail-row { background: var(--bg-surface); padding: 1.5rem 2rem; display: flex; flex-direction: column; gap: 0.5rem; transition: background 0.2s ease; }
@@ -28,14 +29,18 @@ export default function About() {
         .story-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 4rem; box-shadow: var(--shadow-md); }
         .story-card p { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem; }
         .section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: block; }
+        .page-header-banner { background: linear-gradient(to right, rgba(255,255,255,0.95) 40%, transparent), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1400&q=80') center/cover; padding: 6rem 0; }
+        .team-values-img { width: 100%; border-radius: 12px; box-shadow: var(--shadow-lg); object-fit: cover; height: 100%; min-height: 400px; }
         @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } .detail-table { grid-template-columns: 1fr; } .story-card { padding: 2.5rem; } }
       `}</style>
 
-      <div className="page-header">
+      <div className="page-header page-header-banner">
         <div className="container">
-          <span className="section-label">About Nexora Labs</span>
-          <h1 className="page-title">California LLC for custom programming and technical product delivery.</h1>
-          <p className="page-subtitle">Nexora Labs LLC helps organizations replace scattered tools, manual work, and fragile spreadsheets with secure software systems that are clear, measurable, and easier to operate.</p>
+          <div style={{ maxWidth: '600px' }}>
+            <span className="section-label">About Nexora Labs</span>
+            <h1 className="page-title" style={{ fontSize: '2.8rem' }}>California LLC for custom programming and technical product delivery.</h1>
+            <p className="page-subtitle">Nexora Labs LLC helps organizations replace scattered tools, manual work, and fragile spreadsheets with secure software systems that are clear, measurable, and easier to operate.</p>
+          </div>
         </div>
       </div>
 
@@ -71,12 +76,17 @@ export default function About() {
 
       <section className="section" style={{ background: 'var(--bg-alt)' }}>
         <div className="container">
-          <div className="story-card">
-            <span className="section-label">Company Story</span>
-            <h2 style={{ fontSize: '2.5rem', marginBottom: '2rem' }}>Why Nexora Labs exists.</h2>
-            <p>Nexora Labs was created for companies that have outgrown manual operations but do not want software that becomes another source of confusion. The company brings together custom programming, workflow design, automation, data organization, and support thinking in one delivery model.</p>
-            <p>The goal is to help clients move from scattered spreadsheets, disconnected tools, repeated data entry, and unclear reports into systems that are easier to use and easier to trust.</p>
-            <p>Nexora Labs LLC is based in California and serves clients that need practical technical execution: secure web applications, dashboards, integrations, AI-assisted workflows, and dependable support processes.</p>
+          <div className="about-grid" style={{ alignItems: 'stretch' }}>
+            <div className="story-card" style={{ height: '100%' }}>
+              <span className="section-label">Company Story</span>
+              <h2 style={{ fontSize: '2.5rem', marginBottom: '2rem' }}>Why Nexora Labs exists.</h2>
+              <p>Nexora Labs was created for companies that have outgrown manual operations but do not want software that becomes another source of confusion. The company brings together custom programming, workflow design, automation, data organization, and support thinking in one delivery model.</p>
+              <p>The goal is to help clients move from scattered spreadsheets, disconnected tools, repeated data entry, and unclear reports into systems that are easier to use and easier to trust.</p>
+              <p>Nexora Labs LLC is based in California and serves clients that need practical technical execution: secure web applications, dashboards, integrations, AI-assisted workflows, and dependable support processes.</p>
+            </div>
+            <div>
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80" alt="Team values" className="team-values-img" loading="lazy" />
+            </div>
           </div>
         </div>
       </section>
@@ -103,6 +113,6 @@ export default function About() {
           <Link to="/contact" className="btn-primary">Contact Nexora</Link>
         </div>
       </section>
-    </div>
+    </PageTransition>
   );
 }

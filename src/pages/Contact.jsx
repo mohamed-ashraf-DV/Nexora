@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PageTransition from '../components/PageTransition';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', company: '', phone: '', subject: '', message: '' });
@@ -31,12 +32,12 @@ export default function Contact() {
   };
 
   return (
-    <div>
+    <PageTransition>
       <style>{`
-        .contact-layout { display: grid; grid-template-columns: 1fr 400px; gap: 4rem; align-items: start; }
+        .contact-layout { display: grid; grid-template-columns: 1fr 400px; gap: 4rem; align-items: start; margin-top: -80px; position: relative; z-index: 10; }
         .contact-form { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 3.5rem; box-shadow: var(--shadow-md); }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-        .contact-card { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; padding: 3rem; position: sticky; top: 100px; }
+        .contact-card { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; padding: 3rem; position: sticky; top: 100px; box-shadow: var(--shadow-sm); }
         .contact-card h2 { font-size: 1.5rem; margin-bottom: 2rem; color: var(--text-main); }
         .contact-detail { margin-bottom: 1.75rem; }
         .contact-detail strong { display: block; font-family: var(--font-body); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
@@ -47,11 +48,12 @@ export default function Contact() {
         .status-success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; }
         .status-error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
         .section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: block; }
-        @media (max-width: 992px) { .contact-layout { grid-template-columns: 1fr; } .contact-card { position: static; } }
+        .contact-banner { height: 300px; width: 100%; background: linear-gradient(135deg, rgba(67,56,202,0.85), rgba(124,58,237,0.8)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80') center/cover; }
+        @media (max-width: 992px) { .contact-layout { grid-template-columns: 1fr; margin-top: -40px; } .contact-card { position: static; } }
         @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } .contact-form { padding: 2rem; } }
       `}</style>
 
-      <div className="page-header">
+      <div className="page-header" style={{ paddingBottom: '3rem' }}>
         <div className="container">
           <span className="section-label">Contact Nexora</span>
           <h1 className="page-title">Start a project, request a demo, or ask for a technical consultation.</h1>
@@ -59,7 +61,9 @@ export default function Contact() {
         </div>
       </div>
 
-      <section className="section" style={{ background: 'var(--bg-alt)' }}>
+      <div className="contact-banner"></div>
+
+      <section className="section" style={{ background: 'var(--bg-alt)', paddingTop: '0' }}>
         <div className="container">
           <div className="contact-layout">
             <form className="contact-form" onSubmit={handleSubmit}>
@@ -129,6 +133,6 @@ export default function Contact() {
           </div>
         </div>
       </section>
-    </div>
+    </PageTransition>
   );
 }

@@ -84,6 +84,7 @@ button {
   transition: var(--transition);
   font-size: 0.95rem;
   box-shadow: var(--shadow);
+  animation: pulse-indigo 3s infinite;
 }
 
 .btn-primary:hover {
@@ -91,6 +92,7 @@ button {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
   color: #ffffff;
+  animation: none;
 }
 
 .btn-outline {
@@ -168,8 +170,44 @@ button {
   color: var(--accent);
 }
 
-.dropdown {
-  position: relative;
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after, .nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  font-size: 0.95rem;
+  box-shadow: var(--shadow);
+  animation: pulse-indigo 3s infinite;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  color: #ffffff;
+  animation: none;
 }
 
 .dropdown-menu {
@@ -334,6 +372,20 @@ textarea.form-control {
   font-size: 1.25rem;
   color: var(--text-muted);
   max-width: 800px;
+}
+
+.page-enter { opacity: 0; transform: translateY(24px); }
+.page-enter-done { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.5s ease; }
+.img-cover { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.img-hero { width: 100%; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+.parallax-wrap { overflow: hidden; position: relative; }
+.tag-pill { display: inline-block; background: #ede9fe; color: #5b21b6; padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
+html { scroll-behavior: smooth; }
+.card-img { height: 200px; overflow: hidden; border-radius: 8px 8px 0 0; margin: -2rem -2rem 1.5rem; }
+
+@keyframes pulse-indigo {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(67,56,202,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(67,56,202,0); }
 }
 
 @media (max-width: 768px) {
