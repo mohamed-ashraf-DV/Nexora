@@ -1,0 +1,25 @@
+{
+  "name": "nexora-labs-website",
+  "version": "1.0.0",
+  "description": "Professional website and contact/support app for Nexora Labs LLC.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "vite --port 5000 --host",
+    "build": "vite build",
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.5",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router-dom": "^7.14.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "vite": "^8.0.10"
+  }
+}

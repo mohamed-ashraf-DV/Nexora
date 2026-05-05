@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support | Nexora Labs LLC</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><img class="brand-logo" src="/assets/logo.png" width="92" height="38" alt="Nexora Labs logo"></a>
+    <nav class="nav-links"><a href="/">Home</a><a href="/about.html">About</a><a href="/services.html">Services</a><a href="/products.html">Products</a><a href="/benefits.html">Benefits</a><a href="/solutions.html">Solutions</a><a href="/technology.html">Technology</a><a href="/process.html">Process</a><a href="/security.html">Security</a><a href="/industries.html">Industries</a><a href="/case-studies.html">Case Studies</a><a href="/news.html">News</a><a href="/pricing.html">Pricing</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a></nav>
+    <a class="header-action active" href="/support.html">Support</a>
+  </header>
+  <main>
+    <section class="page-hero support-hero">
+      <p class="eyebrow">Support desk</p>
+      <h1>Open a Nexora Labs support request.</h1>
+      <p>Use this form for active projects, production issues, technical questions, maintenance requests, or post-launch improvements.</p>
+    </section>
+    <section class="section form-layout">
+      <form class="inquiry-form raised" data-inquiry-form data-endpoint="/api/support">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Company<input name="company" autocomplete="organization"></label>
+        <label>Priority<select name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></label>
+        <label class="wide">Subject<input name="subject" required></label>
+        <label class="wide">Support details<textarea name="message" rows="7" required></textarea></label>
+        <button class="button primary wide" type="submit">Open support request</button>
+        <p class="form-status wide" data-form-status aria-live="polite"></p>
+      </form>
+      <aside class="contact-card">
+        <h2>Support routing</h2>
+        <p><strong>Normal</strong><br>General questions, small updates, documentation, or planning.</p>
+        <p><strong>High</strong><br>Blocked workflow, urgent bug, integration failure, or reporting issue.</p>
+        <p><strong>Urgent</strong><br>Production outage, security concern, or business-critical interruption.</p>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer"><div><strong>Nexora Labs LLC</strong><p>Support intake for Nexora systems and clients.</p></div><div><a href="mailto:info@nxoralabs.com">info@nxoralabs.com</a><span>nxoralabs.com</span></div></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
+
+
