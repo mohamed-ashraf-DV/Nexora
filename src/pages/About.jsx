@@ -38,7 +38,7 @@ export default function About() {
         <div className="container">
           <div style={{ maxWidth: '600px' }}>
             <span className="section-label">About Nexora Labs</span>
-            <h1 className="page-title" style={{ fontSize: '2.8rem' }}>California LLC for custom programming and technical product delivery.</h1>
+            <h1 className="page-title" style={{ fontSize: '2.8rem' }}>Custom programming and technical product delivery — from Nasr City.</h1>
             <p className="page-subtitle">Nexora Labs LLC helps organizations replace scattered tools, manual work, and fragile spreadsheets with secure software systems that are clear, measurable, and easier to operate.</p>
           </div>
         </div>
@@ -62,9 +62,9 @@ export default function About() {
                   ['NAICS Code', 'Professional, Scientific, and Technical Services (54)'],
                   ['NAICS Subcode', 'Custom Computer Programming Services (541511)'],
                   ['EIN', '35-2955297'],
-                  ['Email', <a href="mailto:info@nxoralabs.com">info@nxoralabs.com</a>],
-                  ['Address', '3400 Cottage Way, Ste G2 #34672, Sacramento, California 95825 US'],
-                  ['Website', <a href="https://nxoralabs.com" target="_blank" rel="noreferrer">nxoralabs.com</a>],
+                  ['Email', <a href="mailto:info@united-gs.org">info@united-gs.org</a>],
+                  ['Address', 'El Tayaran St, Nasr City'],
+                  ['Website', <a href="https://united-gs.org" target="_blank" rel="noreferrer">united-gs.org</a>],
                 ].map(([label, val], i) => (
                   <div key={i} className="detail-row"><dt>{label}</dt><dd>{val}</dd></div>
                 ))}

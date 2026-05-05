@@ -1,11 +1,76 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+
+const productLinks = [
+  { label: 'Field Staff Management', to: '/products/field-staff-management' },
+  { label: 'Fleet Management', to: '/products/fleet-management' },
+  { label: 'MDVR & Command Control', to: '/products/mdvr-command-control' },
+  { label: 'Facility Management', to: '/products/facility-management' },
+  { label: 'Perfect Store', to: '/products/perfect-store' },
+  { label: 'Accident Prevention', to: '/products/accident-prevention' },
+  { label: 'Corps Monitoring', to: '/products/corps-monitoring' },
+  { label: 'Smart Irrigation', to: '/products/smart-irrigation' },
+  { label: 'Waste Management', to: '/products/waste-management' },
+];
+
+const industryLinks = [
+  { label: 'Information Technology', to: '/industries/information-technology' },
+  { label: 'Logistics & Supply Chain', to: '/industries/logistics-supply-chain' },
+  { label: 'Maintenance', to: '/industries/maintenance' },
+  { label: 'Package & Freight Delivery', to: '/industries/package-freight-delivery' },
+  { label: 'FMCG', to: '/industries/fmcg' },
+  { label: 'Pharmaceuticals', to: '/industries/pharmaceuticals' },
+];
+
+function NavDropdown({ label, to, links, isActive }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    function handleOutsideClick(e) {
+      if (ref.current && !ref.current.contains(e.target)) {
+        setOpen(false);
+      }
+    }
+    if (open) document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [open]);
+
+  return (
+    <div className="dropdown" ref={ref}>
+      <button
+        className={`nav-link dropdown-trigger ${isActive ? 'active' : ''}`}
+        onClick={() => setOpen(prev => !prev)}
+        aria-expanded={open}
+      >
+        {label} <span className={`dropdown-arrow ${open ? 'open' : ''}`}>▾</span>
+      </button>
+      {open && (
+        <div className="dropdown-menu dropdown-menu-open">
+          <Link to={to} className="dropdown-item dropdown-view-all" onClick={() => setOpen(false)}>
+            View All {label}
+          </Link>
+          <div className="dropdown-divider" />
+          {links.map(l => (
+            <Link key={l.to} to={l.to} className="dropdown-item" onClick={() => setOpen(false)}>
+              {l.label}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 const Navbar = () => {
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const isActive = (path) => location.pathname === path ? 'active' : '';
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
 
   return (
     <nav className="navbar">
@@ -14,51 +79,35 @@ const Navbar = () => {
           <img src="/assets/logo.png" alt="Nixora Logo" onError={(e) => { e.target.style.display = 'none'; }} />
           Nixora
         </Link>
-        
-        <button 
-          className="mobile-menu-btn" 
+
+        <button
+          className="mobile-menu-btn"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle menu"
         >
           {isMobileMenuOpen ? '✕' : '☰'}
         </button>
 
         <div className={`nav-links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
-          <Link to="/" className={`nav-link ${isActive('/')}`} onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
-          <Link to="/about" className={`nav-link ${isActive('/about')}`} onClick={() => setIsMobileMenuOpen(false)}>About Us</Link>
-          <Link to="/benefits" className={`nav-link ${isActive('/benefits')}`} onClick={() => setIsMobileMenuOpen(false)}>Benefits</Link>
-          
-          <div className="dropdown">
-            <Link to="/products" className={`nav-link ${location.pathname.startsWith('/products') ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>
-              Products ▾
-            </Link>
-            <div className="dropdown-menu">
-              <Link to="/products/field-staff-management" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Field Staff Management</Link>
-              <Link to="/products/fleet-management" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Fleet Management</Link>
-              <Link to="/products/mdvr-command-control" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>MDVR & Command Control</Link>
-              <Link to="/products/facility-management" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Facility Management</Link>
-              <Link to="/products/perfect-store" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Perfect Store</Link>
-              <Link to="/products/accident-prevention" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Accident Prevention</Link>
-              <Link to="/products/corps-monitoring" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Corps Monitoring</Link>
-              <Link to="/products/smart-irrigation" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Smart Irrigation</Link>
-              <Link to="/products/waste-management" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Waste Management</Link>
-            </div>
-          </div>
+          <Link to="/" className={`nav-link ${isActive('/')}`}>Home</Link>
+          <Link to="/about" className={`nav-link ${isActive('/about')}`}>About Us</Link>
+          <Link to="/benefits" className={`nav-link ${isActive('/benefits')}`}>Benefits</Link>
 
-          <div className="dropdown">
-            <Link to="/industries" className={`nav-link ${location.pathname.startsWith('/industries') ? 'active' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>
-              Industries ▾
-            </Link>
-            <div className="dropdown-menu">
-              <Link to="/industries/information-technology" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Information Technology</Link>
-              <Link to="/industries/logistics-supply-chain" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Logistics & Supply Chain</Link>
-              <Link to="/industries/maintenance" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Maintenance</Link>
-              <Link to="/industries/package-freight-delivery" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Package & Freight Delivery</Link>
-              <Link to="/industries/fmcg" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>FMCG</Link>
-              <Link to="/industries/pharmaceuticals" className="dropdown-item" onClick={() => setIsMobileMenuOpen(false)}>Pharmaceuticals</Link>
-            </div>
-          </div>
+          <NavDropdown
+            label="Products"
+            to="/products"
+            links={productLinks}
+            isActive={location.pathname.startsWith('/products')}
+          />
 
-          <Link to="/contact" className="btn-primary" onClick={() => setIsMobileMenuOpen(false)}>Contact</Link>
+          <NavDropdown
+            label="Industries"
+            to="/industries"
+            links={industryLinks}
+            isActive={location.pathname.startsWith('/industries')}
+          />
+
+          <Link to="/contact" className="btn-primary">Contact</Link>
         </div>
       </div>
     </nav>

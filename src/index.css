@@ -210,40 +210,101 @@ button {
   animation: none;
 }
 
+.dropdown {
+  position: relative;
+}
+
+.dropdown-trigger {
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  position: relative;
+}
+
+.dropdown-trigger:hover,
+.dropdown-trigger.active {
+  color: var(--accent);
+}
+
+.dropdown-trigger::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-trigger:hover::after,
+.dropdown-trigger.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.dropdown-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+  font-size: 0.75em;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
 .dropdown-menu {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 8px);
   left: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 0.5rem;
   min-width: 260px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition: var(--transition);
   box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.15rem;
+  z-index: 200;
+  animation: dropdown-in 0.15s ease;
 }
 
-.dropdown:hover .dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.35rem 0.5rem;
+}
+
+.dropdown-view-all {
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .dropdown-item {
   color: var(--text-main);
   font-weight: 500;
   font-size: 0.9rem;
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 1rem;
   border-radius: 6px;
   display: block;
   border-left: 3px solid transparent;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
 }
 
 .dropdown-item:hover {

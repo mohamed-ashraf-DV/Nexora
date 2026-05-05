@@ -153,7 +153,7 @@ export default function Home() {
         <div className="container">
           <div className="hero-layout">
             <div className="hero-content">
-              <div className="hero-tag">NEXORA LABS LLC — California</div>
+              <div className="hero-tag">NEXORA LABS LLC — Nasr City</div>
               <h1 className="hero-title">
                 Software systems for <span className="hero-title-accent">speed</span>, control, and clean data.
               </h1>
@@ -264,7 +264,7 @@ export default function Home() {
             <span className="section-label" style={{ justifyContent: 'center' }}>Company Story</span>
             <h2 className="section-heading" style={{ marginBottom: '2.5rem' }}>Built for practical digital transformation.</h2>
             <p>Nexora Labs was formed around a simple idea: many organizations do not need more disconnected software. They need one calm technical partner who can understand the work, organize the data, and build systems that make daily operations easier to manage.</p>
-            <p>From Sacramento, California, Nexora Labs focuses on custom programming, AI-assisted workflows, integrations, dashboards, and support tools for companies that want professional software without unnecessary complexity.</p>
+            <p>From Nasr City, Nexora Labs focuses on custom programming, AI-assisted workflows, integrations, dashboards, and support tools for companies that want professional software without unnecessary complexity.</p>
             <div style={{ marginTop: '3rem' }}>
               <Link to="/about" className="btn-outline" style={{ borderColor: 'rgba(255,255,255,0.3)', color: '#fff', background: 'transparent' }}>Read the Full Story</Link>
             </div>
