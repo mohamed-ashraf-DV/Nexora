@@ -44,87 +44,144 @@ export default function Home() {
         .reveal-delay-2 { transition-delay: 0.2s; }
         .reveal-delay-3 { transition-delay: 0.3s; }
         .reveal-delay-4 { transition-delay: 0.4s; }
-        .hero-tag { display: inline-block; background: rgba(0,240,255,0.1); border: 1px solid rgba(0,240,255,0.3); color: var(--accent); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 2px; margin-bottom: 2rem; font-family: var(--font-display); }
-        .section-label { font-family: var(--font-display); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-        .section-heading { font-size: 2.5rem; margin-bottom: 1rem; }
-        .section-sub { color: var(--text-muted); max-width: 600px; font-size: 1.05rem; }
+        
+        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; position: relative; overflow: hidden; background: var(--bg-main); }
+        .hero-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
+        .hero-content { position: relative; z-index: 1; padding: 4rem 0; }
+        .hero-tag { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.5rem 1rem; border-radius: 999px; margin-bottom: 2rem; font-family: var(--font-body); }
+        .hero-title { font-size: 4.5rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.1; }
+        .hero-title-accent { color: var(--accent); }
+        .hero-subtitle { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 600px; }
+        .hero-actions { display: flex; gap: 1rem; }
+        
+        .hero-visual { position: relative; height: 500px; display: flex; align-items: center; justify-content: center; }
+        .geometric-shape { width: 300px; height: 300px; background: var(--accent); border-radius: 40px; transform: rotate(15deg); position: absolute; z-index: 1; box-shadow: var(--shadow-lg); opacity: 0.9; }
+        .geometric-shape-2 { width: 250px; height: 250px; border: 4px solid var(--border); border-radius: 50%; position: absolute; transform: translate(60px, -60px); z-index: 0; }
+        .geometric-shape-3 { width: 150px; height: 150px; background: var(--cta); border-radius: 20px; transform: translate(-100px, 80px) rotate(-10deg); position: absolute; z-index: 2; box-shadow: var(--shadow-md); opacity: 0.9; }
+
+        .section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: block; }
+        .section-heading { font-size: 3rem; margin-bottom: 1rem; color: var(--text-main); }
+        .section-sub { color: var(--text-muted); max-width: 700px; font-size: 1.15rem; line-height: 1.7; }
         .split-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 4rem; margin-bottom: 4rem; }
-        .split-header .section-sub { margin-top: 0.5rem; }
-        .what-nexora-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; transition: var(--transition); }
-        .what-nexora-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-        .card-number { font-family: var(--font-display); font-size: 3rem; font-weight: 700; color: rgba(0,240,255,0.15); margin-bottom: 1rem; line-height: 1; }
-        .what-nexora-card h3 { font-size: 1.25rem; margin-bottom: 1rem; }
-        .what-nexora-card p { color: var(--text-muted); font-size: 0.9rem; }
-        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
-        .product-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; transition: var(--transition); display: block; color: inherit; }
-        .product-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-        .product-card h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
-        .product-card p { color: var(--text-muted); font-size: 0.875rem; line-height: 1.6; }
-        .product-card .card-arrow { display: inline-block; margin-top: 1rem; color: var(--accent); font-size: 0.85rem; font-family: var(--font-display); letter-spacing: 0.05em; }
-        .benefits-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
-        .benefit-item { display: flex; align-items: flex-start; gap: 1.25rem; padding: 1.5rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; }
-        .benefit-num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--accent); min-width: 2rem; }
-        .benefit-item h4 { font-size: 1rem; margin-bottom: 0.5rem; }
-        .benefit-item p { color: var(--text-muted); font-size: 0.85rem; }
-        .industries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
-        .industry-chip { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 4px; padding: 1.25rem 1.5rem; font-size: 0.9rem; color: var(--text-muted); transition: var(--transition); display: block; }
-        .industry-chip:hover { color: var(--accent); border-color: var(--accent); }
-        .story-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 4rem; max-width: 900px; }
-        .story-box p { color: var(--text-muted); font-size: 1rem; line-height: 1.8; margin-bottom: 1.25rem; }
-        .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--border); border-radius: 8px; overflow: hidden; }
-        .timeline-step { background: var(--bg-surface); padding: 2.5rem 2rem; }
-        .timeline-step .step-num { font-family: var(--font-display); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+        
+        .bg-gray { background-color: var(--bg-alt); }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        
+        .what-nexora-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 3rem 2.5rem; transition: var(--transition); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+        .what-nexora-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--border); }
+        .card-number { font-family: var(--font-display); font-size: 4rem; font-weight: 800; color: var(--accent-light); margin-bottom: 1.5rem; line-height: 1; }
+        .what-nexora-card h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-main); }
+        .what-nexora-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+        .product-card { background: var(--bg-surface); border: 1px solid var(--border); border-left: 4px solid transparent; border-radius: 8px; padding: 2.5rem; transition: var(--transition); display: block; color: inherit; box-shadow: var(--shadow-sm); }
+        .product-card:hover { border-left-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow-md); border-top-color: var(--border); border-right-color: var(--border); border-bottom-color: var(--border); }
+        .product-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+        .product-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+        .product-card .card-arrow { display: inline-block; margin-top: 1.5rem; color: var(--accent); font-weight: 600; font-size: 0.9rem; font-family: var(--font-body); }
+        
+        .benefits-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2.5rem; }
+        .benefit-item { display: flex; align-items: flex-start; gap: 1.5rem; }
+        .benefit-num { font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: var(--accent); line-height: 1; margin-top: -0.25rem; }
+        .benefit-item h4 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .benefit-item p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+        
+        .industries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+        .industry-chip { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; font-size: 1rem; font-weight: 600; color: var(--text-main); transition: var(--transition); display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; box-shadow: var(--shadow-sm); }
+        .industry-chip:hover { color: var(--accent); border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        
+        .dark-section { background: var(--accent); color: #ffffff; padding: 8rem 0; }
+        .dark-section .section-label { color: var(--accent-light); }
+        .dark-section .section-heading { color: #ffffff; }
+        .dark-section p { color: var(--accent-light); }
+        .story-box { max-width: 900px; margin: 0 auto; text-align: center; }
+        .story-box p { font-size: 1.15rem; line-height: 1.8; margin-bottom: 1.5rem; }
+        
+        .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
+        .timeline-step { background: var(--bg-surface); padding: 3rem 2.5rem; border-right: 1px solid var(--border); }
+        .timeline-step:nth-child(even) { background: var(--bg-alt); }
+        .timeline-step:last-child { border-right: none; }
+        .timeline-step .step-num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 1rem; }
         .timeline-step h3 { font-size: 1.25rem; margin-bottom: 1rem; }
-        .timeline-step p { color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; }
-        .cta-banner { background: radial-gradient(circle at top right, rgba(0,240,255,0.08), transparent 60%), var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-        .cta-banner h2 { font-size: 2rem; max-width: 600px; }
-        .cta-banner p { color: var(--text-muted); margin-top: 0.75rem; }
-        .cta-actions { display: flex; gap: 1rem; flex-shrink: 0; }
-        .dark-section { background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-        @media (max-width: 768px) { .split-header { flex-direction: column; gap: 1rem; } .cta-banner { flex-direction: column; } .cta-actions { flex-direction: column; } .hero-title { font-size: 2.5rem !important; } }
+        .timeline-step p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+        
+        .cta-banner { background: var(--accent); border-radius: 16px; padding: 5rem 4rem; display: flex; align-items: center; justify-content: space-between; gap: 3rem; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+        .cta-banner::before { content: ''; position: absolute; top: -50%; right: -10%; width: 50%; height: 200%; background: rgba(255,255,255,0.05); transform: rotate(15deg); }
+        .cta-banner h2 { font-size: 2.5rem; color: #ffffff; margin-bottom: 1rem; max-width: 600px; position: relative; z-index: 1; }
+        .cta-banner p { color: var(--accent-light); font-size: 1.1rem; position: relative; z-index: 1; }
+        .cta-actions { display: flex; gap: 1rem; flex-shrink: 0; position: relative; z-index: 1; }
+        .cta-actions .btn-primary { background: #ffffff; color: var(--accent); }
+        .cta-actions .btn-primary:hover { background: var(--bg-alt); }
+        .cta-actions .btn-outline { border-color: rgba(255,255,255,0.3); color: #ffffff; background: transparent; }
+        .cta-actions .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: #ffffff; }
+        
+        @media (max-width: 992px) {
+          .hero-layout { grid-template-columns: 1fr; gap: 2rem; }
+          .hero-visual { height: 300px; display: none; }
+          .split-header { flex-direction: column; gap: 1.5rem; }
+          .cta-banner { flex-direction: column; text-align: center; padding: 4rem 2rem; }
+          .timeline { grid-template-columns: 1fr; }
+          .timeline-step { border-right: none; border-bottom: 1px solid var(--border); }
+        }
+        @media (max-width: 768px) {
+          .hero-title { font-size: 3rem; }
+          .section-heading { font-size: 2.25rem; }
+          .cta-actions { flex-direction: column; width: 100%; }
+          .cta-actions a { width: 100%; }
+        }
       `}</style>
 
       {/* Hero */}
       <section className="hero">
         <div className="container">
-          <div className="hero-content">
-            <div className="hero-tag">NEXORA LABS LLC — California</div>
-            <h1 className="hero-title" style={{ fontSize: '4rem', marginBottom: '1.5rem', background: 'linear-gradient(135deg, #fff 0%, #94a3b8 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              Software systems for companies that need control, speed, and clean data.
-            </h1>
-            <p className="hero-subtitle">
-              Nexora Labs designs custom web applications, AI automation, dashboards, APIs, support portals, and operational platforms for teams that run complex daily work.
-            </p>
-            <div className="hero-actions">
-              <Link to="/contact" className="btn-primary">Request a Consultation</Link>
-              <Link to="/products" className="btn-outline">Explore Products</Link>
+          <div className="hero-layout">
+            <div className="hero-content">
+              <div className="hero-tag">NEXORA LABS LLC — California</div>
+              <h1 className="hero-title">
+                Software systems for <span className="hero-title-accent">speed</span>, control, and clean data.
+              </h1>
+              <p className="hero-subtitle">
+                Nexora Labs designs custom web applications, AI automation, dashboards, APIs, support portals, and operational platforms for teams that run complex daily work.
+              </p>
+              <div className="hero-actions">
+                <Link to="/contact" className="btn-primary">Request Consultation</Link>
+                <Link to="/products" className="btn-outline">Explore Products</Link>
+              </div>
+              <div style={{ display: 'flex', gap: '2rem', marginTop: '3rem', flexWrap: 'wrap' }}>
+                {['Custom Programming', 'AI Workflows', 'Dashboards', 'Integrations'].map(t => (
+                  <span key={t} style={{ color: 'var(--text-muted)', fontSize: '0.9rem', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: 'var(--accent)' }}></span>
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div style={{ display: 'flex', gap: '2rem', marginTop: '3rem', flexWrap: 'wrap' }}>
-              {['Custom Programming', 'AI Workflows', 'Dashboards', 'Integrations'].map(t => (
-                <span key={t} style={{ color: 'var(--text-muted)', fontSize: '0.85rem', borderLeft: '2px solid var(--accent)', paddingLeft: '0.75rem' }}>{t}</span>
-              ))}
+            <div className="hero-visual reveal reveal-delay-2">
+              <div className="geometric-shape-2"></div>
+              <div className="geometric-shape"></div>
+              <div className="geometric-shape-3"></div>
             </div>
           </div>
         </div>
       </section>
 
       {/* What Nexora Builds */}
-      <section className="section">
+      <section className="section bg-gray">
         <div className="container">
           <div className="split-header reveal">
             <div>
-              <p className="section-label">What Nexora Builds</p>
-              <h2 className="section-heading">Complete digital products, not isolated screens.</h2>
+              <span className="section-label">What Nexora Builds</span>
+              <h2 className="section-heading">Complete digital products,<br/>not isolated screens.</h2>
             </div>
             <p className="section-sub">Nexora combines product strategy, engineering, data modeling, integration, and support workflows into systems that can grow with the business.</p>
           </div>
           <div className="grid-3">
             {[
               { num: '01', title: 'Operational Platforms', desc: 'Custom portals for field teams, managers, customers, suppliers, service agents, and executives.' },
-              { num: '02', title: 'AI Automation', desc: 'Document extraction, ticket routing, recommendations, workflow triggers, and internal copilots.', accent: true },
-              { num: '03', title: 'Business Intelligence', desc: 'Live dashboards, audit-ready reports, KPI tracking, and data pipelines connected to real systems.', red: true },
+              { num: '02', title: 'AI Automation', desc: 'Document extraction, ticket routing, recommendations, workflow triggers, and internal copilots.' },
+              { num: '03', title: 'Business Intelligence', desc: 'Live dashboards, audit-ready reports, KPI tracking, and data pipelines connected to real systems.' },
             ].map((c, i) => (
-              <div key={i} className={`what-nexora-card reveal reveal-delay-${i + 1}`} style={c.accent ? { borderColor: 'rgba(0,240,255,0.3)' } : {}}>
+              <div key={i} className={`what-nexora-card reveal reveal-delay-${i + 1}`}>
                 <div className="card-number">{c.num}</div>
                 <h3>{c.title}</h3>
                 <p>{c.desc}</p>
@@ -135,12 +192,12 @@ export default function Home() {
       </section>
 
       {/* Products */}
-      <section className="section dark-section">
+      <section className="section">
         <div className="container">
           <div className="split-header reveal">
             <div>
-              <p className="section-label">Product Suite</p>
-              <h2 className="section-heading">Operational software modules built for your business.</h2>
+              <span className="section-label">Product Suite</span>
+              <h2 className="section-heading">Operational software modules<br/>built for your business.</h2>
             </div>
             <p className="section-sub">Field teams, fleets, facilities, command rooms, retail execution, analytics, and secure administration.</p>
           </div>
@@ -157,11 +214,11 @@ export default function Home() {
       </section>
 
       {/* Benefits */}
-      <section className="section">
+      <section className="section bg-gray">
         <div className="container">
-          <div style={{ marginBottom: '3rem' }} className="reveal">
-            <p className="section-label">Business Benefits</p>
-            <h2 className="section-heading">Better productivity, communication, and decision making.</h2>
+          <div style={{ marginBottom: '4rem' }} className="reveal">
+            <span className="section-label">Business Benefits</span>
+            <h2 className="section-heading" style={{ maxWidth: '800px' }}>Better productivity, communication, and decision making.</h2>
           </div>
           <div className="benefits-list">
             {[
@@ -172,23 +229,23 @@ export default function Home() {
               { n: '05', title: 'Get Detailed Reports', desc: 'Turn field, fleet, facility, support, and sales activity into dashboards leaders can act on.' },
             ].map((b, i) => (
               <div key={i} className={`benefit-item reveal reveal-delay-${(i % 3) + 1}`}>
-                <span className="benefit-num">{b.n}</span>
+                <div className="benefit-num">{b.n}</div>
                 <div><h4>{b.title}</h4><p>{b.desc}</p></div>
               </div>
             ))}
           </div>
-          <div style={{ marginTop: '2.5rem' }} className="reveal">
+          <div style={{ marginTop: '3rem' }} className="reveal">
             <Link to="/benefits" className="btn-outline">View All Benefits</Link>
           </div>
         </div>
       </section>
 
       {/* Industries */}
-      <section className="section dark-section">
+      <section className="section">
         <div className="container">
-          <div style={{ marginBottom: '3rem' }} className="reveal">
-            <p className="section-label">Industries</p>
-            <h2 className="section-heading">Technical systems for organizations with daily operational pressure.</h2>
+          <div style={{ marginBottom: '3rem', textAlign: 'center' }} className="reveal">
+            <span className="section-label">Industries</span>
+            <h2 className="section-heading">Technical systems for organizations with daily pressure.</h2>
           </div>
           <div className="industries-grid">
             {industries.map((ind, i) => (
@@ -199,23 +256,25 @@ export default function Home() {
       </section>
 
       {/* Company Story */}
-      <section className="section">
+      <section className="dark-section reveal">
         <div className="container">
-          <div className="story-box reveal">
-            <p className="section-label">Company Story</p>
-            <h2 style={{ fontSize: '2rem', marginBottom: '2rem' }}>Built for practical digital transformation.</h2>
+          <div className="story-box">
+            <span className="section-label" style={{ justifyContent: 'center' }}>Company Story</span>
+            <h2 className="section-heading" style={{ marginBottom: '2.5rem' }}>Built for practical digital transformation.</h2>
             <p>Nexora Labs was formed around a simple idea: many organizations do not need more disconnected software. They need one calm technical partner who can understand the work, organize the data, and build systems that make daily operations easier to manage.</p>
             <p>From Sacramento, California, Nexora Labs focuses on custom programming, AI-assisted workflows, integrations, dashboards, and support tools for companies that want professional software without unnecessary complexity.</p>
-            <Link to="/about" className="btn-outline" style={{ marginTop: '1rem' }}>Read the Full Story</Link>
+            <div style={{ marginTop: '3rem' }}>
+              <Link to="/about" className="btn-outline" style={{ borderColor: 'rgba(255,255,255,0.3)', color: '#fff', background: 'transparent' }}>Read the Full Story</Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Delivery Process */}
-      <section className="section dark-section">
+      <section className="section bg-gray">
         <div className="container">
-          <div style={{ marginBottom: '3rem', textAlign: 'center' }} className="reveal">
-            <p className="section-label">Delivery Model</p>
+          <div style={{ marginBottom: '4rem', textAlign: 'center' }} className="reveal">
+            <span className="section-label">Delivery Model</span>
             <h2 className="section-heading">From idea to launch, with support after production.</h2>
           </div>
           <div className="timeline">

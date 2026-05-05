@@ -33,35 +33,37 @@ export default function Contact() {
   return (
     <div>
       <style>{`
-        .contact-layout { display: grid; grid-template-columns: 1fr 380px; gap: 4rem; align-items: start; }
-        .contact-form { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 3rem; }
+        .contact-layout { display: grid; grid-template-columns: 1fr 400px; gap: 4rem; align-items: start; }
+        .contact-form { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 3.5rem; box-shadow: var(--shadow-md); }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-        .contact-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; position: sticky; top: 100px; }
-        .contact-card h2 { font-size: 1.25rem; margin-bottom: 2rem; }
+        .contact-card { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; padding: 3rem; position: sticky; top: 100px; }
+        .contact-card h2 { font-size: 1.5rem; margin-bottom: 2rem; color: var(--text-main); }
         .contact-detail { margin-bottom: 1.75rem; }
-        .contact-detail strong { display: block; font-family: var(--font-display); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.4rem; }
-        .contact-detail a, .contact-detail span { color: #fff; font-size: 0.95rem; }
-        .contact-detail a:hover { color: var(--accent); }
-        .status-msg { padding: 0.75rem 1rem; border-radius: 4px; font-size: 0.875rem; margin-top: 1rem; }
-        .status-success { background: rgba(0,240,100,0.1); border: 1px solid rgba(0,240,100,0.3); color: #4ade80; }
-        .status-error { background: rgba(240,60,60,0.1); border: 1px solid rgba(240,60,60,0.3); color: #f87171; }
-        @media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; } .contact-card { position: static; } }
-        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+        .contact-detail strong { display: block; font-family: var(--font-body); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+        .contact-detail a, .contact-detail span { color: var(--text-main); font-size: 1rem; font-weight: 500; }
+        .contact-detail a { text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color 0.2s; }
+        .contact-detail a:hover { text-decoration-color: var(--accent); color: var(--accent); }
+        .status-msg { padding: 1rem; border-radius: 6px; font-weight: 600; font-size: 0.95rem; margin-top: 1.5rem; }
+        .status-success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; }
+        .status-error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+        .section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: block; }
+        @media (max-width: 992px) { .contact-layout { grid-template-columns: 1fr; } .contact-card { position: static; } }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } .contact-form { padding: 2rem; } }
       `}</style>
 
       <div className="page-header">
         <div className="container">
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.75rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '1rem' }}>Contact Nexora</p>
+          <span className="section-label">Contact Nexora</span>
           <h1 className="page-title">Start a project, request a demo, or ask for a technical consultation.</h1>
           <p className="page-subtitle">Share the system you want to build, improve, or connect. Nexora Labs will respond through info@nxoralabs.com.</p>
         </div>
       </div>
 
-      <section className="section">
+      <section className="section" style={{ background: 'var(--bg-alt)' }}>
         <div className="container">
           <div className="contact-layout">
             <form className="contact-form" onSubmit={handleSubmit}>
-              <h2 style={{ fontSize: '1.5rem', marginBottom: '2rem' }}>Send a Message</h2>
+              <h2 style={{ fontSize: '2rem', margin: '0 0 2.5rem' }}>Send a Message</h2>
               <div className="form-row">
                 <div className="form-group">
                   <label className="form-label">Name *</label>
@@ -88,9 +90,9 @@ export default function Contact() {
               </div>
               <div className="form-group">
                 <label className="form-label">Project Details *</label>
-                <textarea className="form-control" name="message" value={form.message} onChange={handleChange} required rows={7} style={{ minHeight: '160px', resize: 'vertical' }} />
+                <textarea className="form-control" name="message" value={form.message} onChange={handleChange} required rows={7} />
               </div>
-              <button type="submit" className="btn-primary" disabled={sending} style={{ width: '100%', padding: '1rem', fontSize: '0.95rem' }}>
+              <button type="submit" className="btn-primary" disabled={sending} style={{ width: '100%', padding: '1rem', fontSize: '1rem' }}>
                 {sending ? 'Sending...' : 'Send Message'}
               </button>
               {status === 'success' && <p className="status-msg status-success">Message sent successfully. Nexora Labs will be in touch soon.</p>}

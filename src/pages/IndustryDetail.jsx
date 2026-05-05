@@ -100,26 +100,29 @@ export default function IndustryDetail() {
   return (
     <div>
       <style>{`
-        .points-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
-        .point-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; transition: var(--transition); }
-        .point-card:hover { border-color: var(--accent); }
-        .point-card h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
-        .point-card p { color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; }
+        .points-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+        .point-card { background: var(--bg-surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 2.5rem; transition: var(--transition); box-shadow: var(--shadow-sm); }
+        .point-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border); }
+        .point-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--text-main); }
+        .point-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+        .section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: block; }
+        .back-link { color: var(--text-muted); font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem; transition: color 0.2s; }
+        .back-link:hover { color: var(--accent); }
       `}</style>
 
       <div className="page-header">
         <div className="container">
-          <Link to="/industries" style={{ color: 'var(--text-muted)', fontSize: '0.875rem', display: 'inline-block', marginBottom: '1.5rem' }}>← All Industries</Link>
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.75rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '1rem' }}>{data.name}</p>
+          <Link to="/industries" className="back-link">← All Industries</Link>
+          <span className="section-label">{data.name}</span>
           <h1 className="page-title">{data.headline}</h1>
           <p className="page-subtitle">{data.intro}</p>
         </div>
       </div>
 
-      <section className="section">
+      <section className="section" style={{ background: 'var(--bg-alt)' }}>
         <div className="container">
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.75rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '1rem' }}>What Nexora Builds for {data.name}</p>
-          <h2 style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>Platform capabilities for this industry.</h2>
+          <span className="section-label">What Nexora Builds for {data.name}</span>
+          <h2 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>Platform capabilities for this industry.</h2>
           <div className="points-grid">
             {data.points.map((p, i) => (
               <div key={i} className="point-card">
@@ -133,9 +136,9 @@ export default function IndustryDetail() {
 
       <section className="section" style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--border)' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>Ready to build for {data.name}?</h2>
-          <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>Contact Nexora Labs to discuss your specific operational requirements and technical needs.</p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+          <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Ready to build for {data.name}?</h2>
+          <p style={{ color: 'var(--text-muted)', marginBottom: '2.5rem', fontSize: '1.1rem' }}>Contact Nexora Labs to discuss your specific operational requirements and technical needs.</p>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/contact" className="btn-primary">Contact Nexora</Link>
             <Link to="/products" className="btn-outline">View Products</Link>
           </div>

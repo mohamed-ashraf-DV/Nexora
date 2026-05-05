@@ -18,22 +18,23 @@ export default function Products() {
     <div>
       <style>{`
         .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; }
-        .product-detail-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; transition: var(--transition); display: flex; flex-direction: column; }
-        .product-detail-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-        .product-detail-card h2 { font-size: 1.25rem; margin-bottom: 1rem; }
-        .product-detail-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; flex: 1; }
-        .product-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; color: var(--accent); font-size: 0.875rem; font-family: var(--font-display); letter-spacing: 0.05em; }
+        .product-detail-card { background: var(--bg-surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 2.5rem; transition: var(--transition); display: flex; flex-direction: column; box-shadow: var(--shadow-sm); }
+        .product-detail-card:hover { border-color: var(--border); transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .product-detail-card h2 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-main); }
+        .product-detail-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; flex: 1; }
+        .product-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+        .section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: block; }
       `}</style>
 
       <div className="page-header">
         <div className="container">
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.75rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '1rem' }}>Product Modules</p>
+          <span className="section-label">Product Modules</span>
           <h1 className="page-title">Custom operational platforms built from proven business modules.</h1>
           <p className="page-subtitle">Nexora Labs can assemble tailored systems for teams, vehicles, assets, facilities, retail execution, monitoring, reporting, support, and secure administration.</p>
         </div>
       </div>
 
-      <section className="section">
+      <section className="section" style={{ background: 'var(--bg-alt)' }}>
         <div className="container">
           <div className="products-grid">
             {products.map((p, i) => (
@@ -49,8 +50,8 @@ export default function Products() {
 
       <section className="section" style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--border)' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>Need a custom combination?</h2>
-          <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>Nexora assembles modules tailored to your specific operational workflow and data requirements.</p>
+          <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Need a custom combination?</h2>
+          <p style={{ color: 'var(--text-muted)', marginBottom: '2.5rem', fontSize: '1.1rem' }}>Nexora assembles modules tailored to your specific operational workflow and data requirements.</p>
           <Link to="/contact" className="btn-primary">Start a Conversation</Link>
         </div>
       </section>

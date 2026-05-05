@@ -33,25 +33,26 @@ export default function Benefits() {
   return (
     <div>
       <style>{`
-        .benefit-block { display: grid; grid-template-columns: auto 1fr; gap: 3rem; padding: 3.5rem 0; border-bottom: 1px solid var(--border); align-items: start; }
+        .benefit-block { display: grid; grid-template-columns: auto 1fr; gap: 4rem; padding: 4rem 0; border-bottom: 1px solid var(--border); align-items: start; }
         .benefit-block:last-child { border-bottom: none; }
-        .benefit-num-large { font-family: var(--font-display); font-size: 4rem; font-weight: 700; color: rgba(0,240,255,0.15); line-height: 1; min-width: 80px; }
-        .benefit-content h2 { font-size: 1.75rem; margin-bottom: 1rem; }
-        .benefit-content p { color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; max-width: 700px; }
-        .benefit-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .benefit-tag { background: rgba(0,240,255,0.08); border: 1px solid rgba(0,240,255,0.2); color: var(--accent); padding: 0.35rem 0.85rem; border-radius: 2px; font-size: 0.8rem; font-family: var(--font-display); letter-spacing: 0.05em; }
-        @media (max-width: 768px) { .benefit-block { grid-template-columns: 1fr; gap: 1rem; } }
+        .benefit-num-large { font-family: var(--font-display); font-size: 5rem; font-weight: 800; color: var(--accent-light); line-height: 1; min-width: 100px; }
+        .benefit-content h2 { font-size: 2rem; margin-bottom: 1rem; color: var(--text-main); }
+        .benefit-content p { color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem; max-width: 700px; font-size: 1.05rem; }
+        .benefit-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .benefit-tag { background: #ffffff; border: 1px solid var(--border); color: var(--accent); padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; font-family: var(--font-body); box-shadow: var(--shadow-sm); }
+        .section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: block; }
+        @media (max-width: 768px) { .benefit-block { grid-template-columns: 1fr; gap: 1.5rem; padding: 3rem 0; } .benefit-num-large { font-size: 4rem; } }
       `}</style>
 
       <div className="page-header">
         <div className="container">
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.75rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '1rem' }}>Business Benefits</p>
+          <span className="section-label">Business Benefits</span>
           <h1 className="page-title">Better productivity, communication, cost control, and decision making.</h1>
           <p className="page-subtitle">Nexora Labs builds software around measurable operational outcomes: faster work, cleaner reporting, fewer manual steps, and stronger visibility.</p>
         </div>
       </div>
 
-      <section className="section">
+      <section className="section" style={{ background: 'var(--bg-alt)' }}>
         <div className="container">
           {benefits.map((b, i) => (
             <div key={i} className="benefit-block">
@@ -70,9 +71,9 @@ export default function Benefits() {
 
       <section className="section" style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--border)' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>See how these benefits apply to your industry.</h2>
-          <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>Nexora builds systems that deliver measurable results for field-heavy operations.</p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+          <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>See how these benefits apply to your industry.</h2>
+          <p style={{ color: 'var(--text-muted)', marginBottom: '2.5rem', fontSize: '1.1rem' }}>Nexora builds systems that deliver measurable results for field-heavy operations.</p>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/contact" className="btn-primary">Discuss Your Needs</Link>
             <Link to="/products" className="btn-outline">View Products</Link>
           </div>

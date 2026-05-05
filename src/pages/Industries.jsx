@@ -14,23 +14,26 @@ export default function Industries() {
   return (
     <div>
       <style>{`
-        .industry-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; transition: var(--transition); display: block; color: inherit; }
-        .industry-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-        .industry-card h2 { font-size: 1.25rem; margin-bottom: 1rem; }
-        .industry-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
-        .industry-card .explore-link { display: inline-block; margin-top: 1.25rem; color: var(--accent); font-size: 0.85rem; font-family: var(--font-display); }
+        .industry-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 2.5rem; transition: var(--transition); display: block; color: inherit; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+        .industry-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+        .industry-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border); }
+        .industry-card:hover::before { transform: scaleX(1); }
+        .industry-card h2 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-main); }
+        .industry-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+        .industry-card .explore-link { display: inline-block; margin-top: 1.5rem; color: var(--accent); font-weight: 600; font-size: 0.95rem; }
         .industries-grid-full { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; }
+        .section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: block; }
       `}</style>
 
       <div className="page-header">
         <div className="container">
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.75rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '1rem' }}>Industries</p>
+          <span className="section-label">Industries</span>
           <h1 className="page-title">Technical systems for organizations with daily operational pressure.</h1>
           <p className="page-subtitle">Nexora Labs works best where software must coordinate people, data, assets, requests, and reporting.</p>
         </div>
       </div>
 
-      <section className="section">
+      <section className="section" style={{ background: 'var(--bg-alt)' }}>
         <div className="container">
           <div className="industries-grid-full">
             {industries.map((ind, i) => (
@@ -46,8 +49,8 @@ export default function Industries() {
 
       <section className="section" style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--border)' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>Is your industry not listed?</h2>
-          <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>Nexora builds for any organization that needs operational clarity. Contact us to discuss your specific context.</p>
+          <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Is your industry not listed?</h2>
+          <p style={{ color: 'var(--text-muted)', marginBottom: '2.5rem', fontSize: '1.1rem' }}>Nexora builds for any organization that needs operational clarity. Contact us to discuss your specific context.</p>
           <Link to="/contact" className="btn-primary">Talk to Nexora</Link>
         </div>
       </section>
