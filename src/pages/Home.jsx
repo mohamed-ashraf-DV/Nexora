@@ -24,6 +24,26 @@ const industries = [
   { name: 'Pharmaceuticals', slug: 'pharmaceuticals' },
 ];
 
+const whoWeAre = [
+  {
+    year: '2009',
+    text: 'Nexora is a leading player in fleet management solutions since 2009. A GPS based solution that makes it possible and easy to track vehicles for individuals and an entire fleet for companies.',
+  },
+  {
+    year: '2012',
+    text: 'By 2012 Nexora crossed 1K tracked elements of 300+ companies in 5 countries. By 2016 Nexora developed an advanced Fleet Management Solution which enables companies to control fleet expenses, enhance the value of their mobile assets, and reduce depreciation rate.',
+  },
+  {
+    year: '2018',
+    text: 'By 2018 Nexora crossed 10K tracked elements of 1200+ companies in 11 countries. By end of 2018 Nexora joined United Group and developed a complete platform based on GPS tracking of vehicles, entire fleet, and workforce processes — automating the supply and demand cycle of sales, services, and product delivery.',
+  },
+];
+
+const clients = [
+  'Doha', "Dunkin' Donuts", 'Unionair', 'La Zurdé', 'Sanofi',
+  'Doha', "Dunkin' Donuts", 'Unionair', 'La Zurdé', 'Sanofi',
+];
+
 function useScrollReveal() {
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -46,41 +66,223 @@ export default function Home() {
         .reveal-delay-2 { transition-delay: 0.2s; }
         .reveal-delay-3 { transition-delay: 0.3s; }
         .reveal-delay-4 { transition-delay: 0.4s; }
-        
-        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; position: relative; overflow: hidden; background: var(--bg-main); }
-        .hero-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center; }
-        .hero-content { position: relative; z-index: 1; padding: 4rem 0; }
-        .hero-tag { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.5rem 1rem; border-radius: 999px; margin-bottom: 2rem; font-family: var(--font-body); }
-        .hero-title { font-size: 4.5rem; margin-bottom: 1.5rem; color: var(--text-main); line-height: 1.1; }
-        .hero-title-accent { color: var(--accent); }
-        .hero-subtitle { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 600px; }
-        .hero-actions { display: flex; gap: 1rem; }
-        
-        .hero-visual { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .hero-visual img { border-radius: 12px; width: 100%; height: 240px; object-fit: cover; box-shadow: var(--shadow-md); }
-        .hero-visual img:nth-child(2) { margin-top: 24px; }
-        .hero-visual img:nth-child(4) { margin-top: 24px; }
 
-        .stats-section { padding: 4rem 0; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+        /* ── Video Hero ── */
+        .hero {
+          position: relative;
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          overflow: hidden;
+        }
+        .hero-video-bg {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+        }
+        .hero-video-bg video {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+        .hero-video-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, rgba(6,9,19,0.82) 0%, rgba(15,21,36,0.70) 60%, rgba(0,7,30,0.60) 100%);
+        }
+        .hero-content-wrap {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          padding: 120px 0 80px;
+        }
+        .hero-tag {
+          display: inline-block;
+          background: rgba(255,255,255,0.1);
+          border: 1px solid rgba(255,255,255,0.2);
+          color: #ffffff;
+          font-size: 0.75rem;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          padding: 0.5rem 1.1rem;
+          border-radius: 999px;
+          margin-bottom: 2rem;
+          font-family: var(--font-body);
+          backdrop-filter: blur(6px);
+        }
+        .hero-title {
+          font-size: clamp(2.4rem, 5vw, 5rem);
+          margin-bottom: 1.5rem;
+          color: #ffffff;
+          line-height: 1.08;
+          max-width: 820px;
+        }
+        .hero-title-accent { color: #00f0ff; }
+        .hero-subtitle {
+          font-size: 1.2rem;
+          color: rgba(255,255,255,0.75);
+          margin-bottom: 2.5rem;
+          max-width: 640px;
+          line-height: 1.7;
+        }
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .hero-actions .btn-primary { background: #4338ca; color: #fff; animation: none; }
+        .hero-actions .btn-primary:hover { background: #3730a3; }
+        .hero-actions .btn-outline-white {
+          background: transparent;
+          border: 1.5px solid rgba(255,255,255,0.5);
+          color: #ffffff;
+          padding: 0.75rem 1.5rem;
+          border-radius: 999px;
+          font-weight: 600;
+          font-size: 0.95rem;
+          display: inline-flex;
+          align-items: center;
+          transition: var(--transition);
+        }
+        .hero-actions .btn-outline-white:hover {
+          background: rgba(255,255,255,0.12);
+          border-color: #fff;
+        }
+        .hero-chips {
+          display: flex;
+          gap: 1.5rem;
+          margin-top: 3rem;
+          flex-wrap: wrap;
+        }
+        .hero-chips span {
+          color: rgba(255,255,255,0.6);
+          font-size: 0.88rem;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 0.45rem;
+        }
+        .hero-chips .dot {
+          display: inline-block;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #00f0ff;
+        }
+
+        /* ── Stats ── */
+        .stats-section { padding: 4rem 0; background: var(--bg-main); border-bottom: 1px solid var(--border); }
         .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
         .stat-item { padding: 1rem; }
         .stat-value { font-size: 3.5rem; font-weight: 800; font-family: var(--font-display); color: var(--accent); line-height: 1; margin-bottom: 0.5rem; }
-        .stat-label { font-size: 1rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat-label { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
 
+        /* ── Who We Are ── */
+        .who-we-are { padding: 6rem 0; background: var(--bg-alt); }
+        .who-timeline { position: relative; margin-top: 4rem; padding-left: 2rem; }
+        .who-timeline::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 3px;
+          background: linear-gradient(to bottom, var(--accent), #7c3aed, transparent);
+          border-radius: 2px;
+        }
+        .who-item {
+          position: relative;
+          padding: 0 0 3.5rem 2.5rem;
+        }
+        .who-item:last-child { padding-bottom: 0; }
+        .who-year-badge {
+          position: absolute;
+          left: -22px;
+          top: 0;
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          background: var(--accent);
+          color: #fff;
+          font-family: var(--font-display);
+          font-weight: 800;
+          font-size: 0.7rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 0 0 4px var(--bg-alt), 0 0 0 6px var(--accent);
+          letter-spacing: 0.02em;
+        }
+        .who-year-label {
+          font-family: var(--font-display);
+          font-size: 2.5rem;
+          font-weight: 800;
+          color: var(--accent);
+          margin-bottom: 0.75rem;
+          line-height: 1;
+        }
+        .who-item p {
+          color: var(--text-muted);
+          font-size: 1.05rem;
+          line-height: 1.8;
+          max-width: 760px;
+        }
+
+        /* ── Clients Marquee ── */
+        .clients-section { padding: 4rem 0; background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; }
+        .clients-label { text-align: center; font-family: var(--font-body); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2.5rem; }
+        .marquee-outer { overflow: hidden; position: relative; }
+        .marquee-outer::before, .marquee-outer::after {
+          content: '';
+          position: absolute;
+          top: 0; bottom: 0;
+          width: 120px;
+          z-index: 2;
+        }
+        .marquee-outer::before { left: 0; background: linear-gradient(to right, var(--bg-surface), transparent); }
+        .marquee-outer::after { right: 0; background: linear-gradient(to left, var(--bg-surface), transparent); }
+        .marquee-track {
+          display: flex;
+          gap: 2rem;
+          width: max-content;
+          animation: marquee-scroll 22s linear infinite;
+        }
+        .marquee-track:hover { animation-play-state: paused; }
+        @keyframes marquee-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .client-logo {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 1rem 2.5rem;
+          border: 1.5px solid var(--border);
+          border-radius: 10px;
+          background: var(--bg-alt);
+          min-width: 160px;
+          height: 72px;
+          font-family: var(--font-display);
+          font-weight: 800;
+          font-size: 1.05rem;
+          color: var(--text-muted);
+          letter-spacing: -0.01em;
+          white-space: nowrap;
+          transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+          flex-shrink: 0;
+        }
+        .client-logo:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow-md); }
+
+        /* ── General sections ── */
         .section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: block; }
         .section-heading { font-size: 3rem; margin-bottom: 1rem; color: var(--text-main); }
         .section-sub { color: var(--text-muted); max-width: 700px; font-size: 1.15rem; line-height: 1.7; }
         .split-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 4rem; margin-bottom: 4rem; }
-        
         .bg-gray { background-color: var(--bg-alt); }
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-        
         .what-nexora-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem 2.5rem 3rem; transition: var(--transition); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
-        .what-nexora-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--border); }
+        .what-nexora-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
         .card-number { font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: var(--accent-light); margin-bottom: 1rem; line-height: 1; }
         .what-nexora-card h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-main); }
         .what-nexora-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
-        
         .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
         .product-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; transition: var(--transition); display: block; color: inherit; box-shadow: var(--shadow-sm); position: relative; }
         .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--accent); }
@@ -88,17 +290,6 @@ export default function Home() {
         .product-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
         .product-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
         .product-card .card-arrow { display: inline-block; margin-top: 1.5rem; color: var(--accent); font-weight: 600; font-size: 0.9rem; font-family: var(--font-body); }
-        
-        .benefits-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2.5rem; }
-        .benefit-item { display: flex; align-items: flex-start; gap: 1.5rem; }
-        .benefit-num { font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: var(--accent); line-height: 1; margin-top: -0.25rem; }
-        .benefit-item h4 { font-size: 1.25rem; margin-bottom: 0.5rem; }
-        .benefit-item p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
-        
-        .industries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
-        .industry-chip { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; font-size: 1rem; font-weight: 600; color: var(--text-main); transition: var(--transition); display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; box-shadow: var(--shadow-sm); }
-        .industry-chip:hover { color: var(--accent); border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
-        
         .dark-section { 
           background: linear-gradient(135deg, rgba(67,56,202,0.95), rgba(124,58,237,0.9)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80') center/cover;
           color: #ffffff; padding: 8rem 0; 
@@ -108,7 +299,6 @@ export default function Home() {
         .dark-section p { color: var(--accent-light); }
         .story-box { max-width: 900px; margin: 0 auto; text-align: center; }
         .story-box p { font-size: 1.15rem; line-height: 1.8; margin-bottom: 1.5rem; }
-        
         .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
         .timeline-step { background: var(--bg-surface); padding: 3rem 2.5rem; border-right: 1px solid var(--border); position: relative; transition: var(--transition); }
         .timeline-step:nth-child(even) { background: var(--bg-alt); }
@@ -119,95 +309,126 @@ export default function Home() {
         .timeline-step .step-num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 1rem; }
         .timeline-step h3 { font-size: 1.25rem; margin-bottom: 1rem; }
         .timeline-step p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
-        
         .cta-banner { background: var(--accent); border-radius: 16px; padding: 5rem 4rem; display: flex; align-items: center; justify-content: space-between; gap: 3rem; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
         .cta-banner::before { content: ''; position: absolute; top: -50%; right: -10%; width: 50%; height: 200%; background: rgba(255,255,255,0.05); transform: rotate(15deg); }
         .cta-banner h2 { font-size: 2.5rem; color: #ffffff; margin-bottom: 1rem; max-width: 600px; position: relative; z-index: 1; }
         .cta-banner p { color: var(--accent-light); font-size: 1.1rem; position: relative; z-index: 1; }
         .cta-actions { display: flex; gap: 1rem; flex-shrink: 0; position: relative; z-index: 1; }
-        .cta-actions .btn-primary { background: #ffffff; color: var(--accent); }
+        .cta-actions .btn-primary { background: #ffffff; color: var(--accent); animation: none; }
         .cta-actions .btn-primary:hover { background: var(--bg-alt); }
         .cta-actions .btn-outline { border-color: rgba(255,255,255,0.3); color: #ffffff; background: transparent; }
         .cta-actions .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: #ffffff; }
-        
+
         @media (max-width: 992px) {
-          .hero-layout { grid-template-columns: 1fr; gap: 2rem; }
-          .hero-visual { display: none; }
           .split-header { flex-direction: column; gap: 1.5rem; }
           .cta-banner { flex-direction: column; text-align: center; padding: 4rem 2rem; }
           .timeline { grid-template-columns: 1fr; }
           .timeline-step { border-right: none; border-bottom: 1px solid var(--border); }
           .stats-grid { grid-template-columns: 1fr 1fr; }
+          .who-timeline { padding-left: 1.5rem; }
+          .who-year-label { font-size: 1.8rem; }
         }
         @media (max-width: 768px) {
-          .hero-title { font-size: 3rem; }
           .section-heading { font-size: 2.25rem; }
           .cta-actions { flex-direction: column; width: 100%; }
           .cta-actions a { width: 100%; }
-          .stats-grid { grid-template-columns: 1fr; }
+          .stats-grid { grid-template-columns: 1fr 1fr; }
+          .who-timeline::before { left: 0; }
+          .who-item { padding-left: 2rem; }
+          .who-year-badge { left: -20px; width: 40px; height: 40px; font-size: 0.6rem; }
+        }
+        @media (max-width: 480px) {
+          .stats-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+          .stat-value { font-size: 2.5rem; }
+          .hero-content-wrap { padding: 100px 0 60px; }
         }
       `}</style>
 
-      {/* Hero */}
+      {/* ── Hero with Video Background ── */}
       <section className="hero">
-        <div className="container">
-          <div className="hero-layout">
-            <div className="hero-content">
-              <div className="hero-tag">NEXORA LABS LLC — Nasr City</div>
-              <h1 className="hero-title">
-                Software systems for <span className="hero-title-accent">speed</span>, control, and clean data.
-              </h1>
-              <p className="hero-subtitle">
-                Nexora Labs designs custom web applications, AI automation, dashboards, APIs, support portals, and operational platforms for teams that run complex daily work.
-              </p>
-              <div className="hero-actions">
-                <Link to="/contact" className="btn-primary">Request Consultation</Link>
-                <Link to="/products" className="btn-outline">Explore Products</Link>
-              </div>
-              <div style={{ display: 'flex', gap: '2rem', marginTop: '3rem', flexWrap: 'wrap' }}>
-                {['Custom Programming', 'AI Workflows', 'Dashboards', 'Integrations'].map(t => (
-                  <span key={t} style={{ color: 'var(--text-muted)', fontSize: '0.9rem', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: 'var(--accent)' }}></span>
-                    {t}
-                  </span>
-                ))}
-              </div>
+        <div className="hero-video-bg">
+          <video autoPlay muted loop playsInline preload="auto">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-busy-highway-at-night-4079-large.mp4" type="video/mp4" />
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-city-traffic-at-night-11-large.mp4" type="video/mp4" />
+          </video>
+          <div className="hero-video-overlay" />
+        </div>
+        <div className="hero-content-wrap">
+          <div className="container">
+            <div className="hero-tag">NEXORA LABS LLC — Nasr City</div>
+            <h1 className="hero-title">
+              Software systems for <span className="hero-title-accent">speed</span>, control, and clean data.
+            </h1>
+            <p className="hero-subtitle">
+              Nexora Labs designs custom web applications, AI automation, dashboards, APIs, support portals, and operational platforms for teams that run complex daily work.
+            </p>
+            <div className="hero-actions">
+              <Link to="/contact" className="btn-primary">Request Consultation</Link>
+              <Link to="/products" className="btn-outline-white">Explore Products</Link>
             </div>
-            <div className="hero-visual reveal reveal-delay-2">
-              <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=80" alt="Field worker" loading="lazy" />
-              <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=400&q=80" alt="Fleet" loading="lazy" />
-              <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&q=80" alt="Command Center" loading="lazy" />
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Dashboard" loading="lazy" />
+            <div className="hero-chips">
+              {['GPS Tracking', 'Fleet Management', 'AI Workflows', 'Dashboards'].map(t => (
+                <span key={t}><span className="dot" />{t}</span>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats */}
+      {/* ── Stats ── */}
       <section className="stats-section">
         <div className="container">
           <div className="stats-grid">
             <div className="stat-item">
-              <div className="stat-value"><AnimatedCounter target={99} suffix=".2%" /></div>
-              <div className="stat-label">Workflow Uptime</div>
+              <div className="stat-value"><AnimatedCounter target={38000} suffix="+" /></div>
+              <div className="stat-label">Users</div>
             </div>
             <div className="stat-item">
-              <div className="stat-value"><AnimatedCounter target={2} suffix=".4M+" /></div>
-              <div className="stat-label">Data syncs processed</div>
+              <div className="stat-value"><AnimatedCounter target={11} /></div>
+              <div className="stat-label">Countries</div>
             </div>
             <div className="stat-item">
-              <div className="stat-value"><AnimatedCounter target={9} /></div>
-              <div className="stat-label">Product modules</div>
+              <div className="stat-value"><AnimatedCounter target={58} /></div>
+              <div className="stat-label">Distributors</div>
             </div>
             <div className="stat-item">
-              <div className="stat-value"><AnimatedCounter target={6} /></div>
-              <div className="stat-label">Industries served</div>
+              <div className="stat-value"><AnimatedCounter target={12} suffix="+" /></div>
+              <div className="stat-label">Years of Growth</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* What Nexora Builds */}
+      {/* ── Who We Are ── */}
+      <section className="who-we-are reveal">
+        <div className="container">
+          <span className="section-label">Who We Are</span>
+          <h2 className="section-heading">Tracking the future since 2009.</h2>
+          <div className="who-timeline">
+            {whoWeAre.map((item, i) => (
+              <div key={i} className={`who-item reveal reveal-delay-${i + 1}`}>
+                <div className="who-year-badge">{item.year}</div>
+                <div className="who-year-label">{item.year}</div>
+                <p>{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Companies We Worked With ── */}
+      <section className="clients-section">
+        <p className="clients-label">Companies we worked with</p>
+        <div className="marquee-outer">
+          <div className="marquee-track">
+            {clients.map((name, i) => (
+              <div key={i} className="client-logo">{name}</div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── What Nexora Builds ── */}
       <section className="section bg-gray">
         <div className="container">
           <div className="split-header reveal">
@@ -234,7 +455,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Products */}
+      {/* ── Products ── */}
       <section className="section">
         <div className="container">
           <div className="split-header reveal">
@@ -257,7 +478,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Company Story */}
+      {/* ── Company Story ── */}
       <section className="dark-section reveal">
         <div className="container">
           <div className="story-box">
@@ -272,7 +493,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Delivery Process */}
+      {/* ── Delivery Process ── */}
       <section className="section bg-gray">
         <div className="container">
           <div style={{ marginBottom: '4rem', textAlign: 'center' }} className="reveal">
@@ -297,7 +518,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* ── CTA ── */}
       <section className="section">
         <div className="container">
           <div className="cta-banner reveal">

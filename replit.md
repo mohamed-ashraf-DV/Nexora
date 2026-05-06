@@ -1,74 +1,69 @@
 # Nixora — Nexora Labs LLC Website
 
-A React + Vite marketing website for Nexora Labs LLC, a California-based custom software company.
+A React + Vite marketing website for Nexora Labs LLC, based in Nasr City, Egypt.
 
-## Tech Stack
-- **Frontend**: React 19, React Router DOM, Vite 8
-- **Backend**: Node.js (server.js) with MySQL2 for contact form storage
-- **Styling**: CSS custom properties, Google Fonts (Space Grotesk + Inter)
-
-## Run
+## Run & Operate
 
 ```bash
 npm run dev   # React + Vite dev server on port 5000
-node server.js  # Legacy Node backend (optional, for /api/contact)
+node server.js  # Optional Node backend for /api/contact
 ```
 
-## Navigation Structure
+Required env vars: none (frontend only; server.js uses MySQL if configured).
 
-- **Home** (`/`)
-- **About Us** (`/about`)
-- **Benefits** (`/benefits`)
-- **Products** (`/products`) — dropdown with 9 sub-pages:
-  - Field Staff Management (`/products/field-staff-management`)
-  - Fleet Management (`/products/fleet-management`)
-  - MDVR & Command Control (`/products/mdvr-command-control`)
-  - Facility Management (`/products/facility-management`)
-  - Perfect Store (`/products/perfect-store`)
-  - Accident Prevention (`/products/accident-prevention`)
-  - Corps Monitoring (`/products/corps-monitoring`)
-  - Smart Irrigation (`/products/smart-irrigation`)
-  - Waste Management (`/products/waste-management`)
-- **Industries** (`/industries`) — dropdown with 6 sub-pages
-- **Contact** (`/contact`)
+## Stack
 
-## File Structure
+- **Frontend**: React 19, React Router DOM, Vite 8
+- **Styling**: CSS custom properties, DM Sans + Syne (Google Fonts)
+- **Animations**: CSS keyframes, IntersectionObserver scroll reveal, AnimatedCounter component
+- **Backend**: Optional Node.js + MySQL2 (server.js) for contact form
+
+## Where things live
 
 ```
 src/
-  main.jsx           — React entry point
-  App.jsx            — Router + layout wrapper
-  index.css          — Global styles, CSS variables, component styles
+  main.jsx              — React entry point
+  App.jsx               — Router + layout
+  index.css             — Design system, CSS variables, all global styles
   components/
-    Navbar.jsx       — Sticky navbar with hover dropdowns
-    Footer.jsx       — 4-column footer
+    Navbar.jsx          — Click-based dropdown navbar (Products + Industries)
+    Footer.jsx          — 4-column footer
+    PageTransition.jsx  — Fade/slide page enter animation
+    AnimatedCounter.jsx — IntersectionObserver-driven count-up
   pages/
-    Home.jsx         — Full homepage with 7 sections
-    About.jsx        — Company profile + detail table + principles
-    Benefits.jsx     — 5 detailed benefit blocks
-    Products.jsx     — Product overview grid
-    Industries.jsx   — Industry overview grid
-    IndustryDetail.jsx — Dynamic industry page (useParams)
-    Contact.jsx      — Inquiry form + company details sidebar
-    products/
-      FieldStaff.jsx, FleetManagement.jsx, MDVR.jsx,
-      FacilityManagement.jsx, PerfectStore.jsx, AccidentPrevention.jsx,
-      CorpsMonitoring.jsx, SmartIrrigation.jsx, WasteManagement.jsx
+    Home.jsx            — Homepage: video hero, stats, who we are, clients marquee, products, CTA
+    About.jsx           — Company profile, detail table, principles
+    Benefits.jsx        — 5 benefit blocks
+    Products.jsx        — Product overview grid
+    Industries.jsx      — Industry overview grid
+    IndustryDetail.jsx  — Dynamic industry page (useParams)
+    Contact.jsx         — Inquiry form + company details sidebar
+    products/           — 9 individual product pages (shared ProductPage layout)
 ```
 
-## Company Details
+## Architecture decisions
 
-- **Legal Name**: NEXORA LABS LLC
-- **Address**: 3400 Cottage Way, Ste G2 #34672, Sacramento, California 95825 US
-- **Email**: info@nxoralabs.com
-- **Website**: nxoralabs.com
-- **EIN**: 35-2955297
-- **NAICS**: 541511 (Custom Computer Programming Services)
+- All dropdowns are click-based (not CSS hover) with outside-click dismissal via `useRef`
+- Product pages share a single `ProductPage` function component inside each file (avoids a separate shared component while keeping each page self-contained)
+- Background video in hero uses `autoPlay muted loop playsInline` for mobile Safari compatibility; dark overlay is always rendered so the page looks good even if video fails to load
+- CSS scroll-reveal uses a single `IntersectionObserver` in a `useScrollReveal()` hook scoped to each page mount
 
-## Design System
+## Product
 
-- **Background**: `#060913` (near-black navy)
-- **Surface**: `#0f1524`
-- **Accent**: `#00f0ff` (cyan)
-- **Text Muted**: `#94a3b8`
-- **Fonts**: Space Grotesk (headings), Inter (body)
+- **Home**: Full-screen video hero → animated stats (38K users, 11 countries, 58 distributors, 12+ years) → Who We Are timeline (2009/2012/2018) → clients marquee (Doha, Dunkin' Donuts, Unionair, La Zurdé, Sanofi) → 9 product cards → delivery process → CTA
+- **9 Product pages**: Field Staff, Fleet, MDVR, Facility, Perfect Store, Accident Prevention, Corps Monitoring, Smart Irrigation, Waste Management
+- **6 Industry pages**: IT, Logistics, Maintenance, Package Delivery, FMCG, Pharmaceuticals
+- **Contact**: Inquiry form + company sidebar (El Tayaran St, Nasr City / info@united-gs.org)
+
+## User preferences
+
+- Address: El Tayaran St, Nasr City
+- Email: info@united-gs.org / Website: united-gs.org
+- Accent color: `#4338ca` (indigo) with `#00f0ff` (cyan) used in hero accent text
+- Fonts: Syne (headings/display), DM Sans (body)
+
+## Gotchas
+
+- Template literals inside JSX with `backgroundImage` must use string concatenation (`"url('" + bgImage + "')"`) — Vite's oxc parser rejects escaped backtick template literals
+- The `PageTransition` component uses `useLocation` so it must be rendered inside a `<Router>` context
+- Navbar dropdowns close on `location.pathname` change via a `useEffect`
