@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
 
@@ -9,58 +9,174 @@ const principles = [
   { title: 'Supportable Builds', desc: 'Systems are documented and structured so they can be maintained after launch.' },
 ];
 
+const milestones = [
+  {
+    year: '2009',
+    title: 'Founded with a GPS vision',
+    body: 'Nexora was established as a leading player in fleet management solutions. A GPS-based platform that makes it possible and easy to track vehicles for individuals and entire fleets for companies of all sizes.',
+    img: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=700&q=80',
+  },
+  {
+    year: '2012',
+    title: 'Crossing 1K tracked elements',
+    body: 'By 2012 Nexora crossed 1,000 tracked elements across 300+ companies in 5 countries. By 2016, Nexora developed an advanced Fleet Management Solution enabling companies to control fleet expenses, enhance mobile asset value, and reduce depreciation rate.',
+    img: 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=700&q=80',
+  },
+  {
+    year: '2018',
+    title: 'Joining United Group — a complete platform',
+    body: 'By 2018 Nexora crossed 10,000 tracked elements across 1,200+ companies in 11 countries. Nexora joined United Group and launched a complete platform based on GPS tracking of vehicles, entire fleets, and workforce processes — automating the full supply and demand cycle of sales, services, and product delivery.',
+    img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=80',
+  },
+];
+
+function useScrollReveal() {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); }
+      }),
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+}
+
 export default function About() {
+  useScrollReveal();
   return (
     <PageTransition>
       <style>{`
-        .detail-table { display: grid; grid-template-columns: 1fr 1fr; background: var(--border); border-radius: 12px; overflow: hidden; margin-top: 2rem; border: 1px solid var(--border); gap: 1px; }
-        .detail-row { background: var(--bg-surface); padding: 1.5rem 2rem; display: flex; flex-direction: column; gap: 0.5rem; transition: background 0.2s ease; }
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+        .revealed { opacity: 1; transform: none; }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.18s; }
+        .reveal-delay-3 { transition-delay: 0.26s; }
+
+        .about-section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; display: block; }
+
+        /* ─ Company profile grid ─ */
+        .detail-table { display: grid; grid-template-columns: 1fr 1fr; background: var(--border); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); gap: 1px; }
+        .detail-row { background: var(--bg-surface); padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; transition: background 0.15s; }
         .detail-row:hover { background: var(--bg-alt); }
-        .detail-row dt { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-family: var(--font-body); }
-        .detail-row dd { color: var(--text-main); font-size: 1rem; font-weight: 500; }
-        .detail-row dd a { color: var(--accent); text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color 0.2s; }
-        .detail-row dd a:hover { text-decoration-color: var(--accent); }
-        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-        .principles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
-        .principle-card { background: var(--bg-surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 2.5rem; transition: var(--transition); box-shadow: var(--shadow-sm); }
+        .detail-row dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-family: var(--font-body); }
+        .detail-row dd { color: var(--text-main); font-size: 0.95rem; font-weight: 500; }
+        .detail-row dd a { color: var(--accent); }
+        .detail-row dd a:hover { text-decoration: underline; }
+        .about-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+
+        /* ─ Who We Are timeline ─ */
+        .who-section {
+          padding: 6rem 0;
+          background: var(--bg-alt);
+          border-top: 1px solid var(--border);
+          border-bottom: 1px solid var(--border);
+        }
+        .who-intro { max-width: 560px; margin-bottom: 4rem; }
+        .who-intro h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+        .who-intro p { color: var(--text-muted); font-size: 1rem; line-height: 1.7; }
+        .who-timeline { display: flex; flex-direction: column; gap: 0; }
+        .who-item {
+          display: grid;
+          grid-template-columns: 100px 1fr;
+          gap: 0;
+          border-top: 1px solid var(--border);
+        }
+        .who-item:last-child { border-bottom: 1px solid var(--border); }
+        .who-year-col {
+          padding: 2.5rem 2rem;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-start;
+          border-right: 1px solid var(--border);
+          background: #fff;
+        }
+        .who-year {
+          font-family: var(--font-display);
+          font-size: 1.5rem;
+          font-weight: 800;
+          color: var(--accent);
+          letter-spacing: -0.03em;
+        }
+        .who-content {
+          display: grid;
+          grid-template-columns: 1fr 280px;
+          gap: 2.5rem;
+          padding: 2.5rem;
+          background: #fff;
+          transition: background 0.2s;
+        }
+        .who-item:hover .who-content { background: var(--bg-alt); }
+        .who-item:hover .who-year-col { background: var(--bg-alt); }
+        .who-content h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.65rem; }
+        .who-content p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.7; }
+        .who-img { border-radius: 8px; overflow: hidden; height: 160px; }
+        .who-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ─ Principles ─ */
+        .principles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 1.25rem; }
+        .principle-card { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 1.75rem 2rem; transition: var(--transition); }
         .principle-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-        .principle-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
-        .principle-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
-        .story-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 4rem; box-shadow: var(--shadow-md); }
-        .story-card p { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem; }
-        .section-label { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: block; }
-        .page-header-banner { background: linear-gradient(to right, rgba(255,255,255,0.95) 40%, transparent), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1400&q=80') center/cover; padding: 6rem 0; }
-        .team-values-img { width: 100%; border-radius: 12px; box-shadow: var(--shadow-lg); object-fit: cover; height: 100%; min-height: 400px; }
-        @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } .detail-table { grid-template-columns: 1fr; } .story-card { padding: 2.5rem; } }
+        .principle-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .principle-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; }
+
+        /* ─ Story card ─ */
+        .story-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 3rem; box-shadow: var(--shadow-sm); }
+        .story-card p { color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.8; font-size: 0.96rem; }
+        .team-img { width: 100%; border-radius: 10px; box-shadow: var(--shadow-lg); object-fit: cover; height: 100%; min-height: 350px; }
+
+        /* ─ Responsive ─ */
+        @media (max-width: 900px) {
+          .about-2col { grid-template-columns: 1fr; gap: 2.5rem; }
+          .detail-table { grid-template-columns: 1fr; }
+          .who-item { grid-template-columns: 1fr; }
+          .who-year-col { border-right: none; border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; }
+          .who-content { grid-template-columns: 1fr; }
+          .who-img { height: 200px; }
+          .story-card { padding: 2rem; }
+          .team-img { min-height: 250px; }
+        }
+        @media (max-width: 640px) {
+          .who-section { padding: 4rem 0; }
+          .who-intro { margin-bottom: 2.5rem; }
+          .who-intro h2 { font-size: 1.65rem; }
+        }
       `}</style>
 
-      <div className="page-header page-header-banner">
+      {/* ── Hero banner ── */}
+      <div style={{
+        background: 'linear-gradient(to right, rgba(255,255,255,0.95) 40%, rgba(255,255,255,0.7)), url(https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1400&q=80) center/cover',
+        padding: '9rem 0 5rem',
+        borderBottom: '1px solid var(--border)',
+      }}>
         <div className="container">
-          <div style={{ maxWidth: '600px' }}>
-            <span className="section-label">About Nexora Labs</span>
-            <h1 className="page-title" style={{ fontSize: '2.8rem' }}>Custom programming and technical product delivery — from Nasr City.</h1>
-            <p className="page-subtitle">Nexora Labs LLC helps organizations replace scattered tools, manual work, and fragile spreadsheets with secure software systems that are clear, measurable, and easier to operate.</p>
+          <div style={{ maxWidth: '580px' }}>
+            <span className="about-section-label">About Nexora</span>
+            <h1 className="page-title">Fleet &amp; workforce software built from the ground up since 2009.</h1>
+            <p className="page-subtitle">Nexora helps organizations move from disconnected tools and manual work to unified, GPS-powered systems that are measurable and easy to operate.</p>
           </div>
         </div>
       </div>
 
+      {/* ── Company profile ── */}
       <section className="section">
         <div className="container">
-          <div className="about-grid">
+          <div className="about-2col reveal">
             <div>
-              <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem' }}>Company Profile</h2>
-              <p style={{ color: 'var(--text-muted)', lineHeight: '1.8', marginBottom: '1.5rem', fontSize: '1.05rem' }}>NEXORA LABS LLC is an active California limited liability company focused on professional, scientific, and technical services, including custom computer programming services under NAICS subcode 541511.</p>
-              <p style={{ color: 'var(--text-muted)', lineHeight: '1.8', fontSize: '1.05rem' }}>The company is built around practical engineering: understand the workflow, model the data correctly, build the product carefully, and support the system after launch.</p>
+              <span className="about-section-label">Company Profile</span>
+              <h2 style={{ fontSize: '1.75rem', marginBottom: '1rem', fontWeight: 800, letterSpacing: '-0.02em' }}>Built around practical engineering.</h2>
+              <p style={{ color: 'var(--text-muted)', lineHeight: '1.8', marginBottom: '1rem', fontSize: '0.96rem' }}>NEXORA LABS LLC focuses on professional, scientific, and technical services — specifically custom computer programming under NAICS 541511.</p>
+              <p style={{ color: 'var(--text-muted)', lineHeight: '1.8', fontSize: '0.96rem' }}>The approach is simple: understand the workflow, model the data correctly, build the product carefully, and support the system after launch.</p>
             </div>
             <div>
               <dl className="detail-table">
                 {[
                   ['Legal Name', 'NEXORA LABS LLC'],
-                  ['State Status', 'Active / Good Standing'],
-                  ['Formation State', 'California'],
-                  ['Entity Type', 'LLC'],
-                  ['NAICS Code', 'Professional, Scientific, and Technical Services (54)'],
-                  ['NAICS Subcode', 'Custom Computer Programming Services (541511)'],
+                  ['Status', 'Active / Good Standing'],
+                  ['Entity', 'LLC'],
+                  ['NAICS', 'Custom Computer Programming (541511)'],
                   ['EIN', '35-2955297'],
                   ['Email', <a href="mailto:info@united-gs.org">info@united-gs.org</a>],
                   ['Address', 'El Tayaran St, Nasr City'],
@@ -74,30 +190,61 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section" style={{ background: 'var(--bg-alt)' }}>
+      {/* ── Who We Are ── */}
+      <section className="who-section">
         <div className="container">
-          <div className="about-grid" style={{ alignItems: 'stretch' }}>
-            <div className="story-card" style={{ height: '100%' }}>
-              <span className="section-label">Company Story</span>
-              <h2 style={{ fontSize: '2.5rem', marginBottom: '2rem' }}>Why Nexora Labs exists.</h2>
-              <p>Nexora Labs was created for companies that have outgrown manual operations but do not want software that becomes another source of confusion. The company brings together custom programming, workflow design, automation, data organization, and support thinking in one delivery model.</p>
-              <p>The goal is to help clients move from scattered spreadsheets, disconnected tools, repeated data entry, and unclear reports into systems that are easier to use and easier to trust.</p>
-              <p>Nexora Labs LLC is based in California and serves clients that need practical technical execution: secure web applications, dashboards, integrations, AI-assisted workflows, and dependable support processes.</p>
+          <div className="who-intro reveal">
+            <span className="about-section-label">Who We Are</span>
+            <h2>Tracking the future since 2009.</h2>
+            <p>From a GPS startup to a complete operational platform trusted by 38,000+ users across 11 countries — this is the Nexora story.</p>
+          </div>
+          <div className="who-timeline">
+            {milestones.map((m, i) => (
+              <div key={i} className={`who-item reveal reveal-delay-${i + 1}`}>
+                <div className="who-year-col">
+                  <span className="who-year">{m.year}</span>
+                </div>
+                <div className="who-content">
+                  <div>
+                    <h3>{m.title}</h3>
+                    <p>{m.body}</p>
+                  </div>
+                  <div className="who-img">
+                    <img src={m.img} alt={m.title} loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Story + Photo ── */}
+      <section className="section">
+        <div className="container">
+          <div className="about-2col reveal">
+            <div className="story-card">
+              <span className="about-section-label">Company Story</span>
+              <h2 style={{ fontSize: '1.6rem', marginBottom: '1.5rem', fontWeight: 800 }}>Why Nexora exists.</h2>
+              <p>Nexora was created for companies that have outgrown manual operations but don't want software that becomes another source of confusion.</p>
+              <p>The goal: move clients from scattered spreadsheets, disconnected tools, and unclear reports into systems that are easier to use and easier to trust.</p>
+              <p>Based in Nasr City, Nexora serves clients who need practical technical execution — secure web applications, dashboards, GPS integrations, AI-assisted workflows, and dependable support.</p>
             </div>
             <div>
-              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80" alt="Team values" className="team-values-img" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80" alt="Nexora team" className="team-img" loading="lazy" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section">
+      {/* ── Principles ── */}
+      <section className="section" style={{ background: 'var(--bg-alt)', borderTop: '1px solid var(--border)' }}>
         <div className="container">
-          <span className="section-label">Principles</span>
-          <h2 style={{ fontSize: '2.5rem', marginBottom: '3rem' }}>How Nexora thinks about software.</h2>
+          <span className="about-section-label">Principles</span>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '2.5rem', letterSpacing: '-0.02em' }}>How Nexora thinks about software.</h2>
           <div className="principles-grid">
             {principles.map((p, i) => (
-              <div key={i} className="principle-card">
+              <div key={i} className={`principle-card reveal reveal-delay-${i + 1}`}>
                 <h3>{p.title}</h3>
                 <p>{p.desc}</p>
               </div>
@@ -106,10 +253,11 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section" style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--border)' }}>
+      {/* ── CTA ── */}
+      <section className="section" style={{ background: '#fff', borderTop: '1px solid var(--border)' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Ready to work with Nexora?</h2>
-          <p style={{ color: 'var(--text-muted)', marginBottom: '2rem', fontSize: '1.1rem' }}>Start a conversation about your next system or project.</p>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '0.75rem' }}>Ready to work with Nexora?</h2>
+          <p style={{ color: 'var(--text-muted)', marginBottom: '2rem', fontSize: '1rem' }}>Start a conversation about your next system or project.</p>
           <Link to="/contact" className="btn-primary">Contact Nexora</Link>
         </div>
       </section>
