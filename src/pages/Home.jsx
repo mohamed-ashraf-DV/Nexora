@@ -4,15 +4,11 @@ import PageTransition from '../components/PageTransition';
 import AnimatedCounter from '../components/AnimatedCounter';
 
 const products = [
-  { title: 'Field Staff Management',   slug: 'field-staff-management',   desc: 'Plan visits, assign tasks, track attendance, and collect geo-tagged evidence.',     icon: '👤', color: '#6366f1' },
-  { title: 'Fleet Management',         slug: 'fleet-management',          desc: 'Track vehicles, routes, driver behavior, fuel, and fleet cost performance.',          icon: '🚛', color: '#0ea5e9' },
-  { title: 'MDVR & Command Control',   slug: 'mdvr-command-control',      desc: 'Centralize video, incidents, alerts, maps, and supervisory dashboards.',             icon: '📡', color: '#8b5cf6' },
-  { title: 'Facility Management',      slug: 'facility-management',       desc: 'Manage assets, maintenance schedules, work orders, and compliance records.',         icon: '🏢', color: '#10b981' },
-  { title: 'Perfect Store',            slug: 'perfect-store',             desc: 'Support store audits, merchandising checks, photo evidence, and visit scoring.',     icon: '🏪', color: '#f59e0b' },
-  { title: 'Accident Prevention',      slug: 'accident-prevention',       desc: 'Real-time monitoring, risk detection, alerts, and safety analytics.',                icon: '🛡️', color: '#ef4444' },
-  { title: 'Corps Monitoring',         slug: 'corps-monitoring',          desc: 'Workforce monitoring, compliance tracking, and performance dashboards.',             icon: '📊', color: '#06b6d4' },
-  { title: 'Smart Irrigation',         slug: 'smart-irrigation',          desc: 'Sensor-driven irrigation scheduling, water analytics, and zone control.',            icon: '🌿', color: '#22c55e' },
-  { title: 'Waste Management',         slug: 'waste-management',          desc: 'Route optimization, collection tracking, and operational dashboards.',               icon: '♻️', color: '#84cc16' },
+  { title: 'VMS Platform',              slug: 'vms-platform',              desc: 'AI-driven video analytics, centralized camera management, and real-time command & control.',    icon: '📹', color: '#6366f1' },
+  { title: 'Fleet & IoT Platform',      slug: 'fleet-iot-platform',        desc: 'Live GPS tracking, IoT sensor telemetry, driver behavior, and predictive maintenance.',         icon: '🚛', color: '#0ea5e9' },
+  { title: 'Field Service Management',  slug: 'field-service-management',  desc: 'AI-assisted dispatching, technician tracking, work order lifecycle, and SLA monitoring.',       icon: '🔧', color: '#8b5cf6' },
+  { title: 'Retail AI Optimization',    slug: 'retail-ai-optimization',    desc: 'Computer vision shelf analytics, planogram verification, and store execution workflows.',        icon: '🏪', color: '#f59e0b' },
+  { title: 'Custom AI Solutions',       slug: 'custom-ai-solutions',       desc: 'Purpose-built AI integrations, LLM assistants, predictive analytics, and enterprise automation.', icon: '🤖', color: '#10b981' },
 ];
 
 const clients = [

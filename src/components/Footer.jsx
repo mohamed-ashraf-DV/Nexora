@@ -25,9 +25,9 @@ const Footer = () => {
           <div className="footer-links">
             <h4>Products</h4>
             <ul>
-              <li><Link to="/products/field-staff-management">Field Staff</Link></li>
-              <li><Link to="/products/fleet-management">Fleet</Link></li>
-              <li><Link to="/products/mdvr-command-control">Command Control</Link></li>
+              <li><Link to="/products/vms-platform">VMS Platform</Link></li>
+              <li><Link to="/products/fleet-iot-platform">Fleet & IoT</Link></li>
+              <li><Link to="/products/field-service-management">Field Service</Link></li>
               <li><Link to="/products">View All Products</Link></li>
             </ul>
           </div>
@@ -35,9 +35,9 @@ const Footer = () => {
           <div className="footer-links">
             <h4>Industries</h4>
             <ul>
-              <li><Link to="/industries/logistics-supply-chain">Logistics</Link></li>
-              <li><Link to="/industries/maintenance">Maintenance</Link></li>
-              <li><Link to="/industries/fmcg">FMCG</Link></li>
+              <li><Link to="/industries/security-facilities">Security & Facilities</Link></li>
+              <li><Link to="/industries/logistics-transport">Logistics & Transport</Link></li>
+              <li><Link to="/industries/retail-fmcg">Retail & FMCG</Link></li>
               <li><Link to="/industries">View All Industries</Link></li>
             </ul>
           </div>

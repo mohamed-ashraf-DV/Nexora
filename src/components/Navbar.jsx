@@ -2,24 +2,21 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const productLinks = [
-  { label: 'Field Staff Management', to: '/products/field-staff-management' },
-  { label: 'Fleet Management', to: '/products/fleet-management' },
-  { label: 'MDVR & Command Control', to: '/products/mdvr-command-control' },
-  { label: 'Facility Management', to: '/products/facility-management' },
-  { label: 'Perfect Store', to: '/products/perfect-store' },
-  { label: 'Accident Prevention', to: '/products/accident-prevention' },
-  { label: 'Corps Monitoring', to: '/products/corps-monitoring' },
-  { label: 'Smart Irrigation', to: '/products/smart-irrigation' },
-  { label: 'Waste Management', to: '/products/waste-management' },
+  { label: 'VMS Platform', to: '/products/vms-platform' },
+  { label: 'Fleet & IoT Platform', to: '/products/fleet-iot-platform' },
+  { label: 'Field Service Management', to: '/products/field-service-management' },
+  { label: 'Retail AI Optimization', to: '/products/retail-ai-optimization' },
+  { label: 'Custom AI Solutions', to: '/products/custom-ai-solutions' },
 ];
 
 const industryLinks = [
-  { label: 'Information Technology', to: '/industries/information-technology' },
-  { label: 'Logistics & Supply Chain', to: '/industries/logistics-supply-chain' },
-  { label: 'Maintenance', to: '/industries/maintenance' },
-  { label: 'Package & Freight Delivery', to: '/industries/package-freight-delivery' },
-  { label: 'FMCG', to: '/industries/fmcg' },
-  { label: 'Pharmaceuticals', to: '/industries/pharmaceuticals' },
+  { label: 'Security & Facilities', to: '/industries/security-facilities' },
+  { label: 'Logistics & Transport', to: '/industries/logistics-transport' },
+  { label: 'Retail & FMCG', to: '/industries/retail-fmcg' },
+  { label: 'Field Services', to: '/industries/field-services' },
+  { label: 'Cold Chain', to: '/industries/cold-chain' },
+  { label: 'Utilities & Telecom', to: '/industries/utilities-telecom' },
+  { label: 'Smart Cities', to: '/industries/smart-cities' },
 ];
 
 function NavDropdown({ label, to, links, isActive }) {

@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
 
 const industries = [
-  { name: 'Information Technology', slug: 'information-technology', img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=80' },
-  { name: 'Logistics & Supply Chain', slug: 'logistics-supply-chain', img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700&q=80' },
-  { name: 'Maintenance', slug: 'maintenance', img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80' },
-  { name: 'Package & Freight Delivery', slug: 'package-freight-delivery', img: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=700&q=80' },
-  { name: 'Fast-Moving Consumer Goods (FMCG)', slug: 'fmcg', img: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?w=700&q=80' },
-  { name: 'Pharmaceuticals Companies', slug: 'pharmaceuticals', img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80' },
+  { name: 'Security & Facilities', slug: 'security-facilities', img: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=700&q=80' },
+  { name: 'Logistics & Transport', slug: 'logistics-transport', img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700&q=80' },
+  { name: 'Retail & FMCG', slug: 'retail-fmcg', img: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?w=700&q=80' },
+  { name: 'Field Services', slug: 'field-services', img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80' },
+  { name: 'Cold Chain', slug: 'cold-chain', img: 'https://images.unsplash.com/photo-1565117662950-6e2b0fdcaa1d?w=700&q=80' },
+  { name: 'Utilities & Telecom', slug: 'utilities-telecom', img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=80' },
+  { name: 'Smart Cities', slug: 'smart-cities', img: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=700&q=80' },
 ];
 
 export default function Industries() {
@@ -31,8 +32,8 @@ export default function Industries() {
       <div className="page-header">
         <div className="container">
           <span className="section-label">Industries</span>
-          <h1 className="page-title">Technical systems for organizations with daily operational pressure.</h1>
-          <p className="page-subtitle">Nexora Labs works best where software must coordinate people, data, assets, requests, and reporting.</p>
+          <h1 className="page-title">Platforms built for the industries that keep the world moving.</h1>
+          <p className="page-subtitle">Nexora Labs builds operational software for organizations where people, assets, data, and decisions must work together under daily pressure.</p>
         </div>
       </div>
 
