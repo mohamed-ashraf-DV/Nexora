@@ -57,7 +57,7 @@ export default function Contact() {
         <div className="container">
           <span className="section-label">Contact Nexora</span>
           <h1 className="page-title">Start a project, request a demo, or ask for a technical consultation.</h1>
-          <p className="page-subtitle">Share the system you want to build, improve, or connect. Nexora Labs will respond through info@united-gs.org.</p>
+          <p className="page-subtitle">Share the system you want to build, improve, or connect. Nexora Labs will respond through info@nxoralabs.com.</p>
         </div>
       </div>
 
@@ -100,22 +100,22 @@ export default function Contact() {
                 {sending ? 'Sending...' : 'Send Message'}
               </button>
               {status === 'success' && <p className="status-msg status-success">Message sent successfully. Nexora Labs will be in touch soon.</p>}
-              {status === 'error' && <p className="status-msg status-error">Something went wrong. Please try again or email info@united-gs.org directly.</p>}
+              {status === 'error' && <p className="status-msg status-error">Something went wrong. Please try again or email info@nxoralabs.com directly.</p>}
             </form>
 
             <aside className="contact-card">
               <h2>Company Details</h2>
               <div className="contact-detail">
                 <strong>Email</strong>
-                <a href="mailto:info@united-gs.org">info@united-gs.org</a>
+                <a href="mailto:info@nxoralabs.com">info@nxoralabs.com</a>
               </div>
               <div className="contact-detail">
                 <strong>Website</strong>
-                <a href="https://united-gs.org" target="_blank" rel="noreferrer">united-gs.org</a>
+                <a href="https://nxoralabs.com" target="_blank" rel="noreferrer">nxoralabs.com</a>
               </div>
               <div className="contact-detail">
                 <strong>Address</strong>
-                <span>El Tayaran St, Nasr City</span>
+                <span>3400 Cottage Way, Ste G2 #34672<br />Sacramento, CA 95825 US</span>
               </div>
               <div className="contact-detail">
                 <strong>Business Type</strong>

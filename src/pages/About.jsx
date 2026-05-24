@@ -178,9 +178,9 @@ export default function About() {
                   ['Entity', 'LLC'],
                   ['NAICS', 'Custom Computer Programming (541511)'],
                   ['EIN', '35-2955297'],
-                  ['Email', <a href="mailto:info@united-gs.org">info@united-gs.org</a>],
-                  ['Address', 'El Tayaran St, Nasr City'],
-                  ['Website', <a href="https://united-gs.org" target="_blank" rel="noreferrer">united-gs.org</a>],
+                  ['Email', <a href="mailto:info@nxoralabs.com">info@nxoralabs.com</a>],
+                  ['Address', '3400 Cottage Way, Ste G2 #34672, Sacramento, CA 95825 US'],
+                  ['Website', <a href="https://nxoralabs.com" target="_blank" rel="noreferrer">nxoralabs.com</a>],
                 ].map(([label, val], i) => (
                   <div key={i} className="detail-row"><dt>{label}</dt><dd>{val}</dd></div>
                 ))}
@@ -228,7 +228,7 @@ export default function About() {
               <h2 style={{ fontSize: '1.6rem', marginBottom: '1.5rem', fontWeight: 800 }}>Why Nexora exists.</h2>
               <p>Nexora was created for companies that have outgrown manual operations but don't want software that becomes another source of confusion.</p>
               <p>The goal: move clients from scattered spreadsheets, disconnected tools, and unclear reports into systems that are easier to use and easier to trust.</p>
-              <p>Based in Nasr City, Nexora serves clients who need practical technical execution — secure web applications, dashboards, GPS integrations, AI-assisted workflows, and dependable support.</p>
+              <p>Based in Sacramento, CA, Nexora serves clients who need practical technical execution — secure web applications, dashboards, IoT integrations, AI-assisted workflows, and dependable support.</p>
             </div>
             <div>
               <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80" alt="Nexora team" className="team-img" loading="lazy" />

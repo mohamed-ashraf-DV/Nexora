@@ -8,8 +8,9 @@ const Footer = () => {
         <div className="footer-grid">
           <div className="footer-brand">
             <h3>NEXORA LABS LLC</h3>
-            <p>El Tayaran St, Nasr City</p>
-            <p style={{ marginTop: '1rem', color: 'var(--text-main)', fontWeight: '600' }}>info@united-gs.org</p>
+            <p>3400 Cottage Way, Ste G2 #34672</p>
+            <p>Sacramento, CA 95825 US</p>
+            <p style={{ marginTop: '1rem', color: 'var(--text-main)', fontWeight: '600' }}>info@nxoralabs.com</p>
           </div>
           
           <div className="footer-links">

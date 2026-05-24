@@ -532,7 +532,7 @@ export default function Home() {
 
         <div className="hero-inner">
           <div className="container">
-            <div className="hero-badge">NEXORA LABS — Nasr City, Egypt</div>
+            <div className="hero-badge">NEXORA LABS — Sacramento, CA</div>
             <h1 className="hero-title">
               Fleet &amp; workforce intelligence<br />
               built for <span className="hero-accent">operational scale.</span>
