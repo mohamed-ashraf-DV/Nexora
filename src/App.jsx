@@ -13,10 +13,12 @@ import CustomAI from './pages/products/CustomAI';
 import Industries from './pages/Industries';
 import IndustryDetail from './pages/IndustryDetail';
 import Contact from './pages/Contact';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   return (
     <BrowserRouter>
+    <ScrollToTop />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

@@ -74,7 +74,7 @@ const Navbar = () => {
       <div className="container nav-container">
         <Link to="/" className="logo">
           <img src="/assets/logo.png" alt="Nixora Logo" onError={(e) => { e.target.style.display = 'none'; }} />
-          Nixora
+        
         </Link>
 
         <button

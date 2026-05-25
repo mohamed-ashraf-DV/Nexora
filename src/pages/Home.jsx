@@ -530,15 +530,16 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="hero-inner">
+        <div className="hero-inner"> 
+
           <div className="container">
-            <div className="hero-badge">NEXORA LABS — Sacramento, CA</div>
+           
             <h1 className="hero-title">
-              Fleet &amp; workforce intelligence<br />
+              AI-Driven &amp; workforce intelligence<br />
               built for <span className="hero-accent">operational scale.</span>
             </h1>
             <p className="hero-sub">
-              GPS tracking, fleet control, field workforce management, and AI-powered dashboards — deployed across 11 countries for 38,000+ users since 2009.
+            Gps tracking, field teams, cameras, IoT devices, and operational workflows into one unified ecosystem. From real-time monitoring and AI-powered analytics to automation and predictive insights
             </p>
             <div className="hero-btns">
               <Link to="/contact" className="btn-h-primary">Request a Demo</Link>
@@ -563,10 +564,10 @@ export default function Home() {
         <div className="container" style={{ padding:0 }}>
           <div className="stats-grid">
             {[
-              { val:38000, suf:'+', label:'Users Served' },
-              { val:11,    suf:'',  label:'Countries' },
-              { val:58,    suf:'',  label:'Distributors' },
-              { val:12,    suf:'+', label:'Years of Growth' },
+              { val:450, suf:'+', label:'Users Served' },
+              { val:5,    suf:'',  label:'Countries' },
+              { val:3,    suf:'',  label:'Distributors' },
+              { val:2,    suf:'+', label:'Years of Growth' },
             ].map((s,i) => (
               <div key={i} className="stat-item">
                 <div className="stat-val"><AnimatedCounter target={s.val} suffix={s.suf} /></div>
